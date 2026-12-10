@@ -84,7 +84,7 @@ class Panel:
     def __init__(self, w, h, big, small, seed=1, count=None, unit=None):
         self.w, self.h, self.big, self.small, self.seed, self.count, self.unit = w, h, big, small, seed, count, unit
         self.bg = self.make_bg(); self.cache = {}
-        self.small_im = green_text(text_mask(small, font(F_OSW6, 34), spacing=7)) if small else None
+        self.small_im = green_text(text_mask(small, font(F_OSW6, self.small_size), spacing=6)) if small else None
         self.unit_im = metal_text(text_mask(unit, font(F_HEB, 64)), seed + 5) if unit else None
     def make_bg(self):
         w, h, P = self.w, self.h, 40; c = 26
@@ -126,6 +126,7 @@ class Panel:
             self.cache[txt] = metal_text(text_mask(txt, f), self.seed)
         return self.cache[txt]
     big_size = 104
+    small_size = 34
     def frame(self, lt, sweep=True):
         """lt: seconds since entrance"""
         im = self.bg.copy(); P = self.P
@@ -207,31 +208,32 @@ def line_connect(canvas, p0, p1, a):
     c = Image.new("RGBA", s.size, (220, 255, 225, 0)); c.putalpha(s.point(lambda v: int(v * a))); canvas.alpha_composite(Image.alpha_composite(g, c), (bb[0], bb[1]))
 
 # ---------- timeline
-TAG = Panel(760, 200, "DOCTOR DOOM", "MARVEL  :  67021", seed=11); TAG.big_size = 108
-D_DATE = Panel(330, 200, "1.3.2027", "RELEASE DATE", seed=21); D_DATE.big_size = 76
-D_PCS = Panel(330, 200, "#", "PIECES", seed=22, count=1421, unit="חלקים"); D_PCS.big_size = 84
-D_PCS.unit_im = metal_text(text_mask("חלקים", font(F_HEB, 46)), 27)
-D_PRICE = Panel(330, 200, "$#", "PRICE", seed=23, count=150); D_PRICE.big_size = 84
-H_PAN = Panel(440, 200, "38", "HEIGHT", seed=31, unit="ס״מ"); W_PAN = Panel(440, 200, "17", "WIDTH", seed=32, unit="ס״מ")
-for p in (H_PAN, W_PAN): p.unit_im = metal_text(text_mask("ס״מ", font(F_HEB, 60)), 33)
-MINI = Panel(700, 200, "DOCTOR DOOM", "MINIFIGURE", seed=41)
+Panel.small_size = 28
+TAG = Panel(520, 150, "DOCTOR DOOM", "MARVEL  :  67021", seed=11); TAG.big_size = 80
+D_DATE = Panel(400, 150, "1.3.2027", "RELEASE DATE", seed=21); D_DATE.big_size = 80
+D_PCS = Panel(400, 150, "#", "PIECES", seed=22, count=1421); D_PCS.big_size = 80
+D_PCS.unit_im = metal_text(text_mask("חלקים", font(F_HEB, 50)), 27)
+D_PRICE = Panel(400, 150, "$#", "PRICE", seed=23, count=150); D_PRICE.big_size = 80
+H_PAN = Panel(400, 150, "38", "HEIGHT", seed=31); W_PAN = Panel(400, 150, "17", "WIDTH", seed=32)
+for p in (H_PAN, W_PAN): p.unit_im = metal_text(text_mask("ס״מ", font(F_HEB, 56)), 33); p.big_size = 84
+MINI = Panel(520, 150, "DOCTOR DOOM", "MINIFIGURE", seed=41); MINI.big_size = 80
 
 BOX = (228, 432, 858, 1432); MINIF = (225, 455, 610, 1140)
-# (panel, cx, cy, start, end)
+CX, CY = 540, 318      # one panel at a time, above the set (below TikTok's top bar); captions stay at the bottom
 ITEMS = [
-    (TAG, 540, 245, 10.00, 17.95),
-    (D_DATE, 897, 245, 20.62, 26.66), (D_PCS, 540, 245, 22.02, 26.66), (D_PRICE, 183, 245, 25.02, 26.66),
-    (H_PAN, 775, 260, 34.06, 40.10), (W_PAN, 305, 260, 36.48, 40.10),
-    (MINI, 540, 245, 61.05, 66.40),
+    (TAG, CX, CY, 10.00, 17.95),
+    (D_DATE, CX, CY, 20.62, 22.02), (D_PCS, CX, CY, 22.02, 25.02), (D_PRICE, CX, CY, 25.02, 26.66),
+    (H_PAN, CX, CY, 34.06, 36.48), (W_PAN, CX, CY, 36.48, 40.10),
+    (MINI, CX, CY, 61.05, 66.40),
 ]
-LOCKS = [(BOX, 10.10, 11.90, (540, 345)), (MINIF, 61.15, 63.40, (418, 345))]
+LOCKS = [(BOX, 10.10, 11.90, None), (MINIF, 61.15, 63.40, None)]
 
 def render(t):
     cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); any_ = False
     for rect, s, e, anchor in LOCKS:
         if s <= t < e:
             any_ = True; lt = t - s; oa = min(1, max(0, (e - t) / .28))
-            line_connect(cv, anchor, ((rect[0] + rect[2]) / 2, rect[1] - 6), min(1, max(0, (lt - .25) / .2)) * oa)
+            if anchor: line_connect(cv, anchor, ((rect[0] + rect[2]) / 2, rect[1] - 6), min(1, max(0, (lt - .25) / .2)) * oa)
             brackets(cv, rect, lt, oa)
     for p, cx, cy, s, e in ITEMS:
         if s <= t < e:

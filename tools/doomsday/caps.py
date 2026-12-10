@@ -3,7 +3,7 @@ import json, math, sys
 W = "/tmp/claude-0/s/198982056563/scratchpad/work/"
 P = json.load(open(W + "phrases.json")); A = json.load(open(W + "aligned.json"))
 sp = json.load(open(W + "speech.json"))
-GOLD, WHITE = "&H00D7FF&", "&HFFFFFF&"
+GOLD, WHITE = "&H5AFF3C&", "&HFFFFFF&"  # active word: Doom green
 FIX = {"MK3": "MK3", "ל-38": "ל-38"}
 ph = []
 for p, a in zip(P, A):
@@ -11,9 +11,16 @@ for p, a in zip(P, A):
     for t, x in zip(p, a):
         w, s, e = t[0], t[1], t[2]
         if abs(x[1] - s) <= .5 and abs(x[2] - e) <= 1 and x[1] >= prev - .05: s, e = x[1], x[2]
-        w = w.replace("?", "?").strip(); prev = e
+        w = w.strip(); prev = e
+        if w == "זה?" and s < 40: w = "זה"   # "צריך את זה" is a statement
         o.append([FIX.get(w, w), s, e])
     ph.append(o)
+# keep global word order: if an aligned word starts before the previous one ended, use the transcription timing
+flat = [(t, o) for m, pm in zip(ph, P) for t, o in zip(m, pm)]
+for i in range(1, len(flat)):
+    t, o = flat[i]; pt = flat[i - 1][0]
+    if t[1] < pt[2] - .02:
+        t[1], t[2] = max(o[1], pt[2]), max(o[2], pt[2] + .15)
 for m in ph:
     for k, t in enumerate(m):
         if t[2] <= t[1]: t[2] = t[1] + .2
@@ -37,18 +44,43 @@ def chunks(m):
         sz = base + (1 if k < ex else 0); out.append(m[i:i + sz]); i += sz
     return out
 def ts(t): t = max(t, 0); return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
+import numpy as np
+DB = np.load(W + "db.npy")
+def voiced(a, b, thr=-41, min_sil=.2):
+    """split [a,b] into parts with sound; drop silent runs >= min_sil"""
+    i0, i1 = int(a * 100), int(b * 100)
+    if i1 <= i0: return []
+    v = np.convolve(DB[i0:i1] > thr, np.ones(5) / 5, "same") > 0
+    out = []; k = 0; n = len(v)
+    while k < n:
+        if v[k]:
+            j = k
+            while j < n and v[j]: j += 1
+            out.append([i0 + k, i0 + j]); k = j
+        else: k += 1
+    merged = []
+    for x, y in out:
+        if merged and (x - merged[-1][1]) / 100 < min_sil: merged[-1][1] = y
+        else: merged.append([x, y])
+    res = [((x if x != i0 else i0) / 100, min(b, y / 100 + .04)) for x, y in merged]
+    if res: res[0] = (a if res[0][0] - a < min_sil else res[0][0], res[0][1])
+    if res: res[-1] = (res[-1][0], b if b - res[-1][1] < min_sil else res[-1][1])
+    return [(x, y) for x, y in res if y - x >= .06]
 ev = []
 lines = [l for m in merged for l in chunks(m)]
+GAP = .22
 for li, line in enumerate(lines):
-    st = line[0][1]; en = line[-1][2] + .12
-    iv = in_sp(line[-1][1])
-    if iv: en = min(en, iv[1] + .12)
-    if li + 1 < len(lines): en = min(en, lines[li + 1][0][1])
     for k, (w, a, b) in enumerate(line):
-        s0 = st if k == 0 else line[k][1]; e0 = line[k + 1][1] if k + 1 < len(line) else en
-        if e0 - s0 < .03: continue
-        txt = " ".join(f"{{\\c{GOLD if j == k else WHITE}}}{x[0]}" for j, x in enumerate(line))
-        ev.append((s0, e0, "‏" + txt))
+        iv = in_sp(a) or in_sp(b)
+        end = b + .04
+        if iv: end = min(end, iv[1] + .04)
+        nxt = line[k + 1][1] if k + 1 < len(line) else (lines[li + 1][0][1] if li + 1 < len(lines) else 1e9)
+        if nxt - b < GAP: end = nxt          # continuous speech: hold until next word
+        end = min(end, nxt)
+        if end - a < .03: continue
+        for (ca, cb) in voiced(a, end):
+            txt = " ".join(f"{{\\c{GOLD if j == k else WHITE}}}{x[0]}" for j, x in enumerate(line[:k + 1]))
+            ev.append((ca, cb, "\u200f" + txt))
 hdr = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -58,11 +90,15 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Main,Heebo Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,3,2,70,70,360,-1
+Style: Main,Heebo Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,3,2,70,70,200,-1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
+ev.sort()
+for i in range(len(ev) - 1):
+    if ev[i][1] > ev[i + 1][0]: ev[i] = (ev[i][0], ev[i + 1][0], ev[i][2])
+ev = [e for e in ev if e[1] - e[0] >= .03]
 with open(sys.argv[1], "w", encoding="utf-8") as f:
     f.write(hdr)
     for s, e, t in ev: f.write(f"Dialogue: 0,{ts(s)},{ts(e)},Main,,0,0,0,,{t}\n")
