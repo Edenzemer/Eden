@@ -47,26 +47,108 @@ for p, al in zip(P, A):
     for k, (t, x) in enumerate(zip(p, al)):
         w = t[0].strip()
         if w == "זה?" and t[1] < 40: w = "זה"          # "צריך את זה" is not a question
-        s, e = (x[1], x[2]) if abs(x[1] - t[1]) <= .5 and abs(x[2] - t[2]) <= 1 else (t[1], t[2])
-        words.append([w, s, e, k == len(p) - 1])
-# monotonic order
-for i in range(1, len(words)):
-    if words[i][1] < words[i - 1][2] - .02:
-        words[i][1] = max(words[i][1], words[i - 1][2])
-        if words[i][2] <= words[i][1]: words[i][2] = words[i][1] + .15
-# trim to voiced audio
-for i, wd in enumerate(words):
-    r = trim(wd[1], wd[2], wd[0])
-    if r: wd[1], wd[2] = r
-for i in range(1, len(words)):
-    if words[i][1] < words[i - 1][2]: words[i - 1][2] = words[i][1]
-# checked by ear (user): "...של סט שאני" (pause) "מחכה לו"
-for i, wd in enumerate(words):
-    if wd[0] == "מחכה" and wd[1] < 5:
-        words[i - 1][2] = 2.98; wd[1], wd[2] = 3.36, 3.84
-        break
+        words.append({"w": w, "ws": t[1], "we": t[2], "as": x[1], "ae": x[2], "end": k == len(p) - 1})
 
-# runs of continuous speech (break at pause or sentence end), then balanced chunks of <=3
+# 1) speech islands from the audio itself: voiced runs, joined across short gaps (< .16s = inside a phrase)
+ISL = runs_of(0, len(DB) / 100, -40, .16)
+ISL = [x for x in ISL if x[1] - x[0] >= .08]
+def ov(a, b, c, d): return max(0, min(b, d) - max(a, c))
+# the transcription puts a preceding pause at the START of the next word: real start = sound onset after the last pause in its span
+for wd in words:
+    if any(c.isdigit() for c in wd["w"]):
+        wd["as"], wd["ae"] = wd["ws"], wd["we"]            # alignment model can't read digits
+        r = [x for x in runs_of(wd["ws"], wd["we"], -40, .16) if x[1] - x[0] >= .1]
+        if r: wd["ws"] = wd["as"] = r[0][0]
+        continue
+    r = runs_of(wd["ws"], wd["we"] + .05, -40, .16)
+    if len(r) > 1:
+        gaps = [(r[q + 1][0] - r[q][1], q) for q in range(len(r) - 1)]
+        if max(gaps)[0] >= .15:
+            q = max(q for g, q in gaps if g >= .15); wd["ws"] = r[q + 1][0]
+    elif len(r) == 1 and r[0][0] - wd["ws"] >= .15: wd["ws"] = r[0][0]
+# 2) global assignment of words to islands (monotonic DP):
+#    cost = distance of the word's start (alignment or transcription, whichever is closer) to the island
+#         + penalty if an island gets more words than fit (>= .11s per word)
+#         + penalty for leaving a real stretch of speech without words
+INF = 1e9; N = len(words); J = len(ISL)
+def dist(t, j):
+    x, y = ISL[j]; return 0 if x - .03 <= t <= y else min(abs(t - x), abs(t - y))
+def wcost(i, j):
+    wd = words[i]; d = min(dist(wd["as"], j) * (1 if abs(wd["as"] - wd["ws"]) < .7 else 3), dist(wd["ws"], j))
+    return d
+def fit(n, j):
+    L = ISL[j][1] - ISL[j][0]; return 8 * max(0, .11 * n - L)
+def skip(j):
+    L = ISL[j][1] - ISL[j][0]; return .35 * min(L, 1.0) if L > .15 else 0
+# F[i][j]: best cost having placed words[:i] and finished islands[:j]
+F = [[INF] * (J + 1) for _ in range(N + 1)]; B = [[None] * (J + 1) for _ in range(N + 1)]
+F[0][0] = 0
+for j in range(J):
+    for i in range(N + 1):
+        if F[i][j] >= INF: continue
+        c = F[i][j] + skip(j)                      # island j gets no words
+        if c < F[i][j + 1]: F[i][j + 1] = c; B[i][j + 1] = (i, j)
+        acc = 0
+        for k in range(i + 1, min(N, i + 30) + 1):  # words i..k-1 -> island j
+            acc += wcost(k - 1, j)
+            c = F[i][j] + acc + fit(k - i, j)
+            if c < F[k][j + 1]: F[k][j + 1] = c; B[k][j + 1] = (i, j)
+i, j = N, J; grp = {}
+while j > 0:
+    pi, pj = B[i][j]
+    for k in range(pi, i): grp[k] = pj
+    i, j = pi, pj
+for k, wd in enumerate(words): wd["isl"] = grp[k]
+# manual fix checked by ear (user): pause after "שאני", "מחכה לו" after it
+for k, wd in enumerate(words):
+    if wd["w"] == "מחכה" and wd["ws"] < 5:
+        j = next(q for q, x in enumerate(ISL) if x[0] >= 3.3)
+        for x in words[:k]: x["isl"] = min(x["isl"], j - 1)
+        for x in words[k:]: x["isl"] = max(x["isl"], j)
+        break
+# 3) inside an island choose for every word alignment-start or transcription-start (DP) so no word is shorter than .12s
+from itertools import groupby
+out = []
+for isl, grp_ in groupby(words, key=lambda d: d["isl"]):
+    g = list(grp_); a, b = ISL[isl]; n = len(g)
+    cands = []
+    for k, wd in enumerate(g):
+        cs = []
+        for c, pen in ((wd["as"], 0), (wd["ws"], .05)):
+            cs.append((min(max(c, a), b - .05), pen + (.3 if not (a - .03 <= c <= b) else 0)))
+        cands.append(cs)
+    cands[0] = [(a, 0)]
+    # DP over choices
+    best = [dict() for _ in range(n)]
+    for ci, (t, p) in enumerate(cands[0]): best[0][ci] = (p, None)
+    for k in range(1, n):
+        for ci, (t, p) in enumerate(cands[k]):
+            opt = None
+            for pj, (pc, _) in best[k - 1].items():
+                pt = cands[k - 1][pj][0]; d = t - pt
+                c = pc + p + (20 * (.12 - d) if d < .12 else 0)
+                if opt is None or c < opt[0]: opt = (c, pj)
+            best[k][ci] = opt
+    last = min(best[n - 1], key=lambda c: best[n - 1][c][0] + (20 * (.12 - (b - cands[n - 1][c][0])) if b - cands[n - 1][c][0] < .12 else 0))
+    ch = [0] * n; ch[-1] = last
+    for k in range(n - 1, 0, -1): ch[k - 1] = best[k][ch[k]][1]
+    st = [cands[k][ch[k]][0] for k in range(n)]
+    for k in range(1, n): st[k] = max(st[k], st[k - 1] + .08)
+    if n > 1 and st[-1] > b - .1:          # squeeze back inside the island keeping order
+        over = st[-1] - (b - .1)
+        for k in range(1, n): st[k] -= over * k / (n - 1)
+        for k in range(1, n): st[k] = max(st[k], st[k - 1] + .05)
+    for k, wd in enumerate(g):
+        e = st[k + 1] if k + 1 < n else b
+        out.append([wd["w"], st[k], e, wd["end"]])
+# a number that ends an island keeps going until the next word if the next island starts with un-worded speech
+for k in range(len(out) - 1):
+    if any(c.isdigit() for c in out[k][0]):
+        nxt = words[k + 1]
+        cand = nxt["as"] if abs(nxt["as"] - nxt["ws"]) < .7 else nxt["ws"]
+        if cand - out[k + 1][1] > .3: out[k][2] = cand; out[k + 1][1] = cand
+words = out
+
 def hasnum(w): return any(c.isdigit() for c in w)
 NAMES = {("איירון", "מן"), ("מן", "MK3"), ("דוקטור", "דום"), ("דוקטור", "דום?"), ("הלורד", "דום")}
 def glue(a, b):   # words that must stay on the same line

@@ -216,7 +216,7 @@ D_PCS.unit_im = metal_text(text_mask("חלקים", font(F_HEB, 50)), 27)
 D_PRICE = Panel(400, 150, "$#", "PRICE", seed=23, count=150); D_PRICE.big_size = 80
 H_PAN = Panel(400, 150, "38", "HEIGHT", seed=31); W_PAN = Panel(400, 150, "17", "WIDTH", seed=32)
 for p in (H_PAN, W_PAN): p.unit_im = metal_text(text_mask("ס״מ", font(F_HEB, 56)), 33); p.big_size = 84
-MINI = Panel(520, 150, "DOCTOR DOOM", "MINIFIGURE", seed=41); MINI.big_size = 80
+MINI = Panel(520, 150, "LORD DOOM", "MINIFIGURE", seed=41); MINI.big_size = 80
 
 BOX = (228, 432, 858, 1432); MINIF = (225, 455, 610, 1140)
 CX, CY = 540, 318      # one panel at a time, above the set (below TikTok's top bar); captions stay at the bottom
