@@ -60,18 +60,46 @@ for i, wd in enumerate(words):
     if r: wd[1], wd[2] = r
 for i in range(1, len(words)):
     if words[i][1] < words[i - 1][2]: words[i - 1][2] = words[i][1]
+# checked by ear (user): "...של סט שאני" (pause) "מחכה לו"
+for i, wd in enumerate(words):
+    if wd[0] == "מחכה" and wd[1] < 5:
+        words[i - 1][2] = 2.98; wd[1], wd[2] = 3.36, 3.84
+        break
 
 # runs of continuous speech (break at pause or sentence end), then balanced chunks of <=3
+def hasnum(w): return any(c.isdigit() for c in w)
+NAMES = {("איירון", "מן"), ("מן", "MK3"), ("דוקטור", "דום"), ("דוקטור", "דום?"), ("הלורד", "דום")}
+def glue(a, b):   # words that must stay on the same line
+    if (a[0], b[0]) in NAMES: return True
+    return hasnum(a[0]) and not a[3] and a[0] != "MK3" and not hasnum(b[0])
 runs, cur = [], []
 for i, wd in enumerate(words):
-    if cur and (wd[1] - cur[-1][2] > PAUSE or cur[-1][3]): runs.append(cur); cur = []
+    glued = cur and glue(cur[-1], wd)
+    if cur and not glued and (wd[1] - cur[-1][2] > PAUSE or cur[-1][3]): runs.append(cur); cur = []
     cur.append(wd)
 if cur: runs.append(cur)
-lines = []
-for r in runs:
-    n = len(r); g = math.ceil(n / 3); base, ex = divmod(n, g); i = 0
-    for k in range(g):
-        sz = base + (1 if k < ex else 0); lines.append(r[i:i + sz]); i += sz
+def tokens(r):
+    out = [[r[0]]]
+    for a, b in zip(r, r[1:]):
+        if glue(a, b): out[-1].append(b)
+        else: out.append([b])
+    return out
+def split_run(r):
+    tk = tokens(r); n = len(tk); best = {}
+    def cap(g): return max(3, max(len(t) for t in g) + (1 if len(g) > 1 else 0)) if any(len(t) > 1 for t in g) else 3
+    import functools
+    @functools.lru_cache(None)
+    def f(i):
+        if i == n: return (0, 0, ())
+        res = None
+        for j in range(i + 1, n + 1):
+            g = tk[i:j]; nw = sum(len(t) for t in g)
+            if nw > cap(g): break
+            c = f(j); cand = (c[0] + 1, c[1] + (nw - 2.5) ** 2 - (.01 * nw if i == 0 else 0), ((i, j),) + c[2])
+            if res is None or cand[:2] < res[:2]: res = cand
+        return res
+    return [[w for t in tk[a:b] for w in t] for a, b in f(0)[2]]
+lines = [l for r in runs for l in split_run(r)]
 
 def ts(t): t = max(t, 0); return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 ev = []
@@ -95,7 +123,7 @@ ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Main,Heebo Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,3,2,70,70,200,-1
+Style: Main,Heebo Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,0,0,1,6,3,2,70,70,290,-1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
