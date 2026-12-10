@@ -11,238 +11,234 @@ Style: Main,Heebo Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.08,0:00:00.26,Main,,0,0,0,,‏{\c&H5AFF3C&}טוב
-Dialogue: 0,0:00:00.26,0:00:00.32,Main,,0,0,0,,‏{\c&HFFFFFF&}טוב {\c&H5AFF3C&}אז
-Dialogue: 0,0:00:00.32,0:00:00.50,Main,,0,0,0,,‏{\c&HFFFFFF&}טוב {\c&HFFFFFF&}אז {\c&H5AFF3C&}סוף
-Dialogue: 0,0:00:00.50,0:00:00.70,Main,,0,0,0,,‏{\c&H5AFF3C&}סוף
-Dialogue: 0,0:00:00.70,0:00:01.04,Main,,0,0,0,,‏{\c&HFFFFFF&}סוף {\c&H5AFF3C&}קיבלנו
-Dialogue: 0,0:00:01.04,0:00:01.34,Main,,0,0,0,,‏{\c&HFFFFFF&}סוף {\c&HFFFFFF&}קיבלנו {\c&H5AFF3C&}תמונות
-Dialogue: 0,0:00:01.34,0:00:01.66,Main,,0,0,0,,‏{\c&H5AFF3C&}רשמיות
-Dialogue: 0,0:00:01.66,0:00:01.82,Main,,0,0,0,,‏{\c&HFFFFFF&}רשמיות {\c&H5AFF3C&}של
-Dialogue: 0,0:00:01.82,0:00:02.00,Main,,0,0,0,,‏{\c&HFFFFFF&}רשמיות {\c&HFFFFFF&}של {\c&H5AFF3C&}סט
-Dialogue: 0,0:00:02.00,0:00:02.22,Main,,0,0,0,,‏{\c&H5AFF3C&}שאני
-Dialogue: 0,0:00:02.22,0:00:03.88,Main,,0,0,0,,‏{\c&HFFFFFF&}שאני {\c&H5AFF3C&}מחכה
-Dialogue: 0,0:00:03.88,0:00:03.98,Main,,0,0,0,,‏{\c&HFFFFFF&}שאני {\c&HFFFFFF&}מחכה {\c&H5AFF3C&}לו
-Dialogue: 0,0:00:03.98,0:00:04.12,Main,,0,0,0,,‏{\c&H5AFF3C&}כל
-Dialogue: 0,0:00:04.12,0:00:04.32,Main,,0,0,0,,‏{\c&HFFFFFF&}כל {\c&H5AFF3C&}כך
-Dialogue: 0,0:00:04.32,0:00:04.62,Main,,0,0,0,,‏{\c&H5AFF3C&}הרבה
-Dialogue: 0,0:00:04.62,0:00:05.08,Main,,0,0,0,,‏{\c&HFFFFFF&}הרבה {\c&H5AFF3C&}זמן
-Dialogue: 0,0:00:05.08,0:00:05.20,Main,,0,0,0,,‏{\c&H5AFF3C&}אני
+Dialogue: 0,0:00:00.09,0:00:00.18,Main,,0,0,0,,‏{\c&H5AFF3C&}טוב
+Dialogue: 0,0:00:00.18,0:00:00.32,Main,,0,0,0,,‏{\c&H5AFF3C&}אז {\c&HFFFFFF&}סוף {\c&HFFFFFF&}סוף
+Dialogue: 0,0:00:00.32,0:00:00.50,Main,,0,0,0,,‏{\c&HFFFFFF&}אז {\c&H5AFF3C&}סוף {\c&HFFFFFF&}סוף
+Dialogue: 0,0:00:00.50,0:00:00.68,Main,,0,0,0,,‏{\c&HFFFFFF&}אז {\c&HFFFFFF&}סוף {\c&H5AFF3C&}סוף
+Dialogue: 0,0:00:00.70,0:00:01.04,Main,,0,0,0,,‏{\c&H5AFF3C&}קיבלנו {\c&HFFFFFF&}תמונות {\c&HFFFFFF&}רשמיות
+Dialogue: 0,0:00:01.04,0:00:01.34,Main,,0,0,0,,‏{\c&HFFFFFF&}קיבלנו {\c&H5AFF3C&}תמונות {\c&HFFFFFF&}רשמיות
+Dialogue: 0,0:00:01.34,0:00:01.66,Main,,0,0,0,,‏{\c&HFFFFFF&}קיבלנו {\c&HFFFFFF&}תמונות {\c&H5AFF3C&}רשמיות
+Dialogue: 0,0:00:01.66,0:00:01.82,Main,,0,0,0,,‏{\c&H5AFF3C&}של {\c&HFFFFFF&}סט
+Dialogue: 0,0:00:01.82,0:00:02.00,Main,,0,0,0,,‏{\c&HFFFFFF&}של {\c&H5AFF3C&}סט
+Dialogue: 0,0:00:02.00,0:00:02.22,Main,,0,0,0,,‏{\c&H5AFF3C&}שאני {\c&HFFFFFF&}מחכה
+Dialogue: 0,0:00:02.22,0:00:02.98,Main,,0,0,0,,‏{\c&HFFFFFF&}שאני {\c&H5AFF3C&}מחכה
+Dialogue: 0,0:00:03.88,0:00:04.01,Main,,0,0,0,,‏{\c&H5AFF3C&}לו {\c&HFFFFFF&}כל {\c&HFFFFFF&}כך
+Dialogue: 0,0:00:04.01,0:00:04.13,Main,,0,0,0,,‏{\c&HFFFFFF&}לו {\c&H5AFF3C&}כל {\c&HFFFFFF&}כך
+Dialogue: 0,0:00:04.13,0:00:04.30,Main,,0,0,0,,‏{\c&HFFFFFF&}לו {\c&HFFFFFF&}כל {\c&H5AFF3C&}כך
+Dialogue: 0,0:00:04.32,0:00:04.66,Main,,0,0,0,,‏{\c&H5AFF3C&}הרבה {\c&HFFFFFF&}זמן
+Dialogue: 0,0:00:04.66,0:00:04.96,Main,,0,0,0,,‏{\c&HFFFFFF&}הרבה {\c&H5AFF3C&}זמן
+Dialogue: 0,0:00:05.08,0:00:05.20,Main,,0,0,0,,‏{\c&H5AFF3C&}אני {\c&HFFFFFF&}פשוט
 Dialogue: 0,0:00:05.20,0:00:05.37,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&H5AFF3C&}פשוט
-Dialogue: 0,0:00:05.72,0:00:05.96,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&H5AFF3C&}פשוט
-Dialogue: 0,0:00:05.96,0:00:06.10,Main,,0,0,0,,‏{\c&H5AFF3C&}בואו
-Dialogue: 0,0:00:06.10,0:00:06.32,Main,,0,0,0,,‏{\c&HFFFFFF&}בואו {\c&H5AFF3C&}תראו
-Dialogue: 0,0:00:06.94,0:00:07.08,Main,,0,0,0,,‏{\c&H5AFF3C&}טוב
-Dialogue: 0,0:00:07.08,0:00:07.22,Main,,0,0,0,,‏{\c&HFFFFFF&}טוב {\c&H5AFF3C&}אני
-Dialogue: 0,0:00:07.22,0:00:07.58,Main,,0,0,0,,‏{\c&HFFFFFF&}טוב {\c&HFFFFFF&}אני {\c&H5AFF3C&}ממש
-Dialogue: 0,0:00:07.58,0:00:07.92,Main,,0,0,0,,‏{\c&H5AFF3C&}מקווה
-Dialogue: 0,0:00:07.92,0:00:08.16,Main,,0,0,0,,‏{\c&HFFFFFF&}מקווה {\c&H5AFF3C&}שאתם
-Dialogue: 0,0:00:08.16,0:00:08.54,Main,,0,0,0,,‏{\c&H5AFF3C&}מוכנים
-Dialogue: 0,0:00:08.54,0:00:08.88,Main,,0,0,0,,‏{\c&HFFFFFF&}מוכנים {\c&H5AFF3C&}לזה
-Dialogue: 0,0:00:08.88,0:00:09.04,Main,,0,0,0,,‏{\c&H5AFF3C&}אז
-Dialogue: 0,0:00:10.18,0:00:10.52,Main,,0,0,0,,‏{\c&H5AFF3C&}קבלו
-Dialogue: 0,0:00:10.98,0:00:11.10,Main,,0,0,0,,‏{\c&HFFFFFF&}קבלו {\c&H5AFF3C&}את
-Dialogue: 0,0:00:11.10,0:00:11.30,Main,,0,0,0,,‏{\c&HFFFFFF&}קבלו {\c&HFFFFFF&}את {\c&H5AFF3C&}סט
-Dialogue: 0,0:00:11.30,0:00:11.68,Main,,0,0,0,,‏{\c&H5AFF3C&}מספר
-Dialogue: 0,0:00:11.68,0:00:11.78,Main,,0,0,0,,‏{\c&HFFFFFF&}מספר {\c&H5AFF3C&}67021
-Dialogue: 0,0:00:11.95,0:00:12.69,Main,,0,0,0,,‏{\c&HFFFFFF&}מספר {\c&H5AFF3C&}67021
-Dialogue: 0,0:00:12.97,0:00:13.82,Main,,0,0,0,,‏{\c&HFFFFFF&}מספר {\c&H5AFF3C&}67021
-Dialogue: 0,0:00:13.82,0:00:14.24,Main,,0,0,0,,‏{\c&H5AFF3C&}יש
-Dialogue: 0,0:00:14.24,0:00:14.46,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}לנו
-Dialogue: 0,0:00:14.46,0:00:14.60,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&HFFFFFF&}לנו {\c&H5AFF3C&}פה
-Dialogue: 0,0:00:14.92,0:00:15.08,Main,,0,0,0,,‏{\c&H5AFF3C&}את
-Dialogue: 0,0:00:15.08,0:00:15.58,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הפיגר
-Dialogue: 0,0:00:15.94,0:00:16.14,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&HFFFFFF&}הפיגר {\c&H5AFF3C&}של
-Dialogue: 0,0:00:16.14,0:00:16.64,Main,,0,0,0,,‏{\c&H5AFF3C&}דוקטור
-Dialogue: 0,0:00:16.64,0:00:17.00,Main,,0,0,0,,‏{\c&HFFFFFF&}דוקטור {\c&H5AFF3C&}דום
-Dialogue: 0,0:00:17.00,0:00:17.58,Main,,0,0,0,,‏{\c&H5AFF3C&}תראו
-Dialogue: 0,0:00:17.58,0:00:17.82,Main,,0,0,0,,‏{\c&HFFFFFF&}תראו {\c&H5AFF3C&}תראו
-Dialogue: 0,0:00:17.82,0:00:18.00,Main,,0,0,0,,‏{\c&H5AFF3C&}את
-Dialogue: 0,0:00:18.00,0:00:18.16,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}זה
-Dialogue: 0,0:00:18.98,0:00:19.46,Main,,0,0,0,,‏{\c&H5AFF3C&}טוב
-Dialogue: 0,0:00:19.46,0:00:19.61,Main,,0,0,0,,‏{\c&HFFFFFF&}טוב {\c&H5AFF3C&}אז
-Dialogue: 0,0:00:19.61,0:00:19.76,Main,,0,0,0,,‏{\c&HFFFFFF&}טוב {\c&HFFFFFF&}אז {\c&H5AFF3C&}הדבר
-Dialogue: 0,0:00:19.76,0:00:20.12,Main,,0,0,0,,‏{\c&H5AFF3C&}המטורף
-Dialogue: 0,0:00:20.12,0:00:20.38,Main,,0,0,0,,‏{\c&HFFFFFF&}המטורף {\c&H5AFF3C&}הזה
-Dialogue: 0,0:00:20.38,0:00:20.68,Main,,0,0,0,,‏{\c&HFFFFFF&}המטורף {\c&HFFFFFF&}הזה {\c&H5AFF3C&}יצא
-Dialogue: 0,0:00:20.68,0:00:21.10,Main,,0,0,0,,‏{\c&H5AFF3C&}בראשון
-Dialogue: 0,0:00:21.10,0:00:21.66,Main,,0,0,0,,‏{\c&HFFFFFF&}בראשון {\c&H5AFF3C&}למרץ
-Dialogue: 0,0:00:21.66,0:00:21.96,Main,,0,0,0,,‏{\c&H5AFF3C&}יהיו
-Dialogue: 0,0:00:21.96,0:00:22.11,Main,,0,0,0,,‏{\c&HFFFFFF&}יהיו {\c&H5AFF3C&}בו
-Dialogue: 0,0:00:22.11,0:00:23.32,Main,,0,0,0,,‏{\c&H5AFF3C&}1421
-Dialogue: 0,0:00:23.70,0:00:24.18,Main,,0,0,0,,‏{\c&HFFFFFF&}1421 {\c&H5AFF3C&}חלקים
-Dialogue: 0,0:00:24.54,0:00:24.74,Main,,0,0,0,,‏{\c&H5AFF3C&}והוא
-Dialogue: 0,0:00:24.74,0:00:25.26,Main,,0,0,0,,‏{\c&HFFFFFF&}והוא {\c&H5AFF3C&}יעלה
-Dialogue: 0,0:00:25.26,0:00:25.40,Main,,0,0,0,,‏{\c&H5AFF3C&}150
-Dialogue: 0,0:00:25.74,0:00:25.98,Main,,0,0,0,,‏{\c&HFFFFFF&}150 {\c&H5AFF3C&}דולר
-Dialogue: 0,0:00:26.78,0:00:27.00,Main,,0,0,0,,‏{\c&H5AFF3C&}ככה
+Dialogue: 0,0:00:05.96,0:00:06.10,Main,,0,0,0,,‏{\c&H5AFF3C&}בואו {\c&HFFFFFF&}תראו
+Dialogue: 0,0:00:06.10,0:00:06.34,Main,,0,0,0,,‏{\c&HFFFFFF&}בואו {\c&H5AFF3C&}תראו
+Dialogue: 0,0:00:06.96,0:00:07.08,Main,,0,0,0,,‏{\c&H5AFF3C&}טוב
+Dialogue: 0,0:00:07.08,0:00:07.22,Main,,0,0,0,,‏{\c&H5AFF3C&}אני {\c&HFFFFFF&}ממש {\c&HFFFFFF&}מקווה
+Dialogue: 0,0:00:07.22,0:00:07.58,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&H5AFF3C&}ממש {\c&HFFFFFF&}מקווה
+Dialogue: 0,0:00:07.58,0:00:07.92,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&HFFFFFF&}ממש {\c&H5AFF3C&}מקווה
+Dialogue: 0,0:00:07.92,0:00:08.16,Main,,0,0,0,,‏{\c&H5AFF3C&}שאתם {\c&HFFFFFF&}מוכנים {\c&HFFFFFF&}לזה
+Dialogue: 0,0:00:08.16,0:00:08.54,Main,,0,0,0,,‏{\c&HFFFFFF&}שאתם {\c&H5AFF3C&}מוכנים {\c&HFFFFFF&}לזה
+Dialogue: 0,0:00:08.54,0:00:08.80,Main,,0,0,0,,‏{\c&HFFFFFF&}שאתם {\c&HFFFFFF&}מוכנים {\c&H5AFF3C&}לזה
+Dialogue: 0,0:00:08.88,0:00:09.06,Main,,0,0,0,,‏{\c&H5AFF3C&}אז
+Dialogue: 0,0:00:10.18,0:00:10.54,Main,,0,0,0,,‏{\c&H5AFF3C&}קבלו
+Dialogue: 0,0:00:10.98,0:00:11.10,Main,,0,0,0,,‏{\c&H5AFF3C&}את {\c&HFFFFFF&}סט
+Dialogue: 0,0:00:11.10,0:00:11.30,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}סט
+Dialogue: 0,0:00:11.30,0:00:11.68,Main,,0,0,0,,‏{\c&H5AFF3C&}מספר {\c&HFFFFFF&}67021
+Dialogue: 0,0:00:11.68,0:00:13.82,Main,,0,0,0,,‏{\c&HFFFFFF&}מספר {\c&H5AFF3C&}67021
+Dialogue: 0,0:00:13.82,0:00:14.24,Main,,0,0,0,,‏{\c&H5AFF3C&}יש {\c&HFFFFFF&}לנו {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:14.24,0:00:14.48,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}לנו {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:14.48,0:00:14.62,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&HFFFFFF&}לנו {\c&H5AFF3C&}פה
+Dialogue: 0,0:00:14.92,0:00:15.08,Main,,0,0,0,,‏{\c&H5AFF3C&}את {\c&HFFFFFF&}הפיגר
+Dialogue: 0,0:00:15.08,0:00:15.60,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הפיגר
+Dialogue: 0,0:00:15.94,0:00:16.14,Main,,0,0,0,,‏{\c&H5AFF3C&}של {\c&HFFFFFF&}דוקטור {\c&HFFFFFF&}דום
+Dialogue: 0,0:00:16.14,0:00:16.64,Main,,0,0,0,,‏{\c&HFFFFFF&}של {\c&H5AFF3C&}דוקטור {\c&HFFFFFF&}דום
+Dialogue: 0,0:00:16.64,0:00:16.88,Main,,0,0,0,,‏{\c&HFFFFFF&}של {\c&HFFFFFF&}דוקטור {\c&H5AFF3C&}דום
+Dialogue: 0,0:00:17.15,0:00:17.48,Main,,0,0,0,,‏{\c&H5AFF3C&}תראו
+Dialogue: 0,0:00:17.60,0:00:17.82,Main,,0,0,0,,‏{\c&H5AFF3C&}תראו {\c&HFFFFFF&}את {\c&HFFFFFF&}זה
+Dialogue: 0,0:00:17.82,0:00:18.00,Main,,0,0,0,,‏{\c&HFFFFFF&}תראו {\c&H5AFF3C&}את {\c&HFFFFFF&}זה
+Dialogue: 0,0:00:18.00,0:00:18.18,Main,,0,0,0,,‏{\c&HFFFFFF&}תראו {\c&HFFFFFF&}את {\c&H5AFF3C&}זה
+Dialogue: 0,0:00:18.99,0:00:19.46,Main,,0,0,0,,‏{\c&H5AFF3C&}טוב
+Dialogue: 0,0:00:19.46,0:00:19.61,Main,,0,0,0,,‏{\c&H5AFF3C&}אז {\c&HFFFFFF&}הדבר {\c&HFFFFFF&}המטורף
+Dialogue: 0,0:00:19.61,0:00:19.75,Main,,0,0,0,,‏{\c&HFFFFFF&}אז {\c&H5AFF3C&}הדבר {\c&HFFFFFF&}המטורף
+Dialogue: 0,0:00:19.75,0:00:20.12,Main,,0,0,0,,‏{\c&HFFFFFF&}אז {\c&HFFFFFF&}הדבר {\c&H5AFF3C&}המטורף
+Dialogue: 0,0:00:20.12,0:00:20.38,Main,,0,0,0,,‏{\c&H5AFF3C&}הזה {\c&HFFFFFF&}יצא
+Dialogue: 0,0:00:20.38,0:00:20.68,Main,,0,0,0,,‏{\c&HFFFFFF&}הזה {\c&H5AFF3C&}יצא
+Dialogue: 0,0:00:20.68,0:00:21.10,Main,,0,0,0,,‏{\c&H5AFF3C&}בראשון {\c&HFFFFFF&}למרץ
+Dialogue: 0,0:00:21.10,0:00:21.52,Main,,0,0,0,,‏{\c&HFFFFFF&}בראשון {\c&H5AFF3C&}למרץ
+Dialogue: 0,0:00:21.68,0:00:21.96,Main,,0,0,0,,‏{\c&H5AFF3C&}יהיו {\c&HFFFFFF&}בו {\c&HFFFFFF&}1421
+Dialogue: 0,0:00:21.96,0:00:22.02,Main,,0,0,0,,‏{\c&HFFFFFF&}יהיו {\c&H5AFF3C&}בו {\c&HFFFFFF&}1421
+Dialogue: 0,0:00:22.02,0:00:23.34,Main,,0,0,0,,‏{\c&HFFFFFF&}יהיו {\c&HFFFFFF&}בו {\c&H5AFF3C&}1421
+Dialogue: 0,0:00:23.71,0:00:24.20,Main,,0,0,0,,‏{\c&H5AFF3C&}חלקים
+Dialogue: 0,0:00:24.58,0:00:24.74,Main,,0,0,0,,‏{\c&H5AFF3C&}והוא {\c&HFFFFFF&}יעלה {\c&HFFFFFF&}150
+Dialogue: 0,0:00:24.74,0:00:25.26,Main,,0,0,0,,‏{\c&HFFFFFF&}והוא {\c&H5AFF3C&}יעלה {\c&HFFFFFF&}150
+Dialogue: 0,0:00:25.26,0:00:25.42,Main,,0,0,0,,‏{\c&HFFFFFF&}והוא {\c&HFFFFFF&}יעלה {\c&H5AFF3C&}150
+Dialogue: 0,0:00:25.74,0:00:26.00,Main,,0,0,0,,‏{\c&H5AFF3C&}דולר
+Dialogue: 0,0:00:26.80,0:00:27.00,Main,,0,0,0,,‏{\c&H5AFF3C&}ככה {\c&HFFFFFF&}הקופסה
 Dialogue: 0,0:00:27.00,0:00:27.38,Main,,0,0,0,,‏{\c&HFFFFFF&}ככה {\c&H5AFF3C&}הקופסה
-Dialogue: 0,0:00:27.38,0:00:27.64,Main,,0,0,0,,‏{\c&H5AFF3C&}נראית
-Dialogue: 0,0:00:27.64,0:00:28.08,Main,,0,0,0,,‏{\c&HFFFFFF&}נראית {\c&H5AFF3C&}מאחורה
-Dialogue: 0,0:00:29.02,0:00:29.28,Main,,0,0,0,,‏{\c&H5AFF3C&}צריך
-Dialogue: 0,0:00:29.28,0:00:29.38,Main,,0,0,0,,‏{\c&HFFFFFF&}צריך {\c&H5AFF3C&}את
-Dialogue: 0,0:00:29.38,0:00:29.60,Main,,0,0,0,,‏{\c&HFFFFFF&}צריך {\c&HFFFFFF&}את {\c&H5AFF3C&}זה
-Dialogue: 0,0:00:29.60,0:00:29.84,Main,,0,0,0,,‏{\c&H5AFF3C&}אני
-Dialogue: 0,0:00:29.84,0:00:30.04,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&H5AFF3C&}צריך
+Dialogue: 0,0:00:27.38,0:00:27.64,Main,,0,0,0,,‏{\c&H5AFF3C&}נראית {\c&HFFFFFF&}מאחורה
+Dialogue: 0,0:00:27.64,0:00:28.10,Main,,0,0,0,,‏{\c&HFFFFFF&}נראית {\c&H5AFF3C&}מאחורה
+Dialogue: 0,0:00:29.03,0:00:29.28,Main,,0,0,0,,‏{\c&H5AFF3C&}צריך {\c&HFFFFFF&}את {\c&HFFFFFF&}זה
+Dialogue: 0,0:00:29.28,0:00:29.38,Main,,0,0,0,,‏{\c&HFFFFFF&}צריך {\c&H5AFF3C&}את {\c&HFFFFFF&}זה
+Dialogue: 0,0:00:29.38,0:00:29.52,Main,,0,0,0,,‏{\c&HFFFFFF&}צריך {\c&HFFFFFF&}את {\c&H5AFF3C&}זה
+Dialogue: 0,0:00:29.62,0:00:29.84,Main,,0,0,0,,‏{\c&H5AFF3C&}אני {\c&HFFFFFF&}צריך {\c&HFFFFFF&}את
+Dialogue: 0,0:00:29.84,0:00:30.04,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&H5AFF3C&}צריך {\c&HFFFFFF&}את
 Dialogue: 0,0:00:30.04,0:00:30.14,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&HFFFFFF&}צריך {\c&H5AFF3C&}את
-Dialogue: 0,0:00:30.14,0:00:30.22,Main,,0,0,0,,‏{\c&H5AFF3C&}זה
-Dialogue: 0,0:00:30.22,0:00:30.60,Main,,0,0,0,,‏{\c&HFFFFFF&}זה {\c&H5AFF3C&}עכשיו
-Dialogue: 0,0:00:30.80,0:00:31.24,Main,,0,0,0,,‏{\c&H5AFF3C&}עכשיו
-Dialogue: 0,0:00:32.20,0:00:32.34,Main,,0,0,0,,‏{\c&H5AFF3C&}יש
-Dialogue: 0,0:00:32.34,0:00:32.54,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}לנו
-Dialogue: 0,0:00:32.54,0:00:32.62,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&HFFFFFF&}לנו {\c&H5AFF3C&}פה
-Dialogue: 0,0:00:32.62,0:00:32.74,Main,,0,0,0,,‏{\c&H5AFF3C&}את
+Dialogue: 0,0:00:30.14,0:00:30.22,Main,,0,0,0,,‏{\c&H5AFF3C&}זה {\c&HFFFFFF&}עכשיו
+Dialogue: 0,0:00:30.22,0:00:30.62,Main,,0,0,0,,‏{\c&HFFFFFF&}זה {\c&H5AFF3C&}עכשיו
+Dialogue: 0,0:00:30.81,0:00:31.26,Main,,0,0,0,,‏{\c&H5AFF3C&}עכשיו
+Dialogue: 0,0:00:32.23,0:00:32.34,Main,,0,0,0,,‏{\c&H5AFF3C&}יש {\c&HFFFFFF&}לנו {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:32.34,0:00:32.55,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}לנו {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:32.55,0:00:32.61,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&HFFFFFF&}לנו {\c&H5AFF3C&}פה
+Dialogue: 0,0:00:32.61,0:00:32.74,Main,,0,0,0,,‏{\c&H5AFF3C&}את {\c&HFFFFFF&}הגודל
 Dialogue: 0,0:00:32.74,0:00:33.06,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הגודל
-Dialogue: 0,0:00:33.06,0:00:33.20,Main,,0,0,0,,‏{\c&H5AFF3C&}של
-Dialogue: 0,0:00:33.20,0:00:33.58,Main,,0,0,0,,‏{\c&HFFFFFF&}של {\c&H5AFF3C&}הסט
-Dialogue: 0,0:00:33.58,0:00:33.72,Main,,0,0,0,,‏{\c&H5AFF3C&}הוא
-Dialogue: 0,0:00:33.72,0:00:33.92,Main,,0,0,0,,‏{\c&HFFFFFF&}הוא {\c&H5AFF3C&}יגיע
-Dialogue: 0,0:00:33.92,0:00:34.50,Main,,0,0,0,,‏{\c&HFFFFFF&}הוא {\c&HFFFFFF&}יגיע {\c&H5AFF3C&}ל-38
-Dialogue: 0,0:00:34.86,0:00:35.48,Main,,0,0,0,,‏{\c&H5AFF3C&}סנטימטר
-Dialogue: 0,0:00:35.48,0:00:35.90,Main,,0,0,0,,‏{\c&HFFFFFF&}סנטימטר {\c&H5AFF3C&}גובה
-Dialogue: 0,0:00:35.90,0:00:36.30,Main,,0,0,0,,‏{\c&H5AFF3C&}והוא
-Dialogue: 0,0:00:36.30,0:00:36.66,Main,,0,0,0,,‏{\c&HFFFFFF&}והוא {\c&H5AFF3C&}יהיה
-Dialogue: 0,0:00:36.66,0:00:36.86,Main,,0,0,0,,‏{\c&HFFFFFF&}והוא {\c&HFFFFFF&}יהיה {\c&H5AFF3C&}17
-Dialogue: 0,0:00:36.86,0:00:37.40,Main,,0,0,0,,‏{\c&H5AFF3C&}סנטימטר
-Dialogue: 0,0:00:37.40,0:00:37.80,Main,,0,0,0,,‏{\c&HFFFFFF&}סנטימטר {\c&H5AFF3C&}ברוחב
-Dialogue: 0,0:00:38.14,0:00:38.26,Main,,0,0,0,,‏{\c&H5AFF3C&}זה
-Dialogue: 0,0:00:38.26,0:00:38.44,Main,,0,0,0,,‏{\c&HFFFFFF&}זה {\c&H5AFF3C&}כמו
-Dialogue: 0,0:00:38.44,0:00:38.86,Main,,0,0,0,,‏{\c&H5AFF3C&}איירון
-Dialogue: 0,0:00:39.08,0:00:39.28,Main,,0,0,0,,‏{\c&HFFFFFF&}איירון {\c&H5AFF3C&}מן
-Dialogue: 0,0:00:39.28,0:00:39.54,Main,,0,0,0,,‏{\c&H5AFF3C&}MK3
-Dialogue: 0,0:00:40.36,0:00:40.72,Main,,0,0,0,,‏{\c&H5AFF3C&}ופה
-Dialogue: 0,0:00:40.72,0:00:41.00,Main,,0,0,0,,‏{\c&HFFFFFF&}ופה {\c&H5AFF3C&}אפשר
-Dialogue: 0,0:00:41.00,0:00:41.30,Main,,0,0,0,,‏{\c&HFFFFFF&}ופה {\c&HFFFFFF&}אפשר {\c&H5AFF3C&}לראות
-Dialogue: 0,0:00:41.30,0:00:41.44,Main,,0,0,0,,‏{\c&H5AFF3C&}איך
-Dialogue: 0,0:00:41.44,0:00:41.70,Main,,0,0,0,,‏{\c&HFFFFFF&}איך {\c&H5AFF3C&}הסט
-Dialogue: 0,0:00:41.70,0:00:41.98,Main,,0,0,0,,‏{\c&H5AFF3C&}ייראה
-Dialogue: 0,0:00:41.98,0:00:42.84,Main,,0,0,0,,‏{\c&HFFFFFF&}ייראה {\c&H5AFF3C&}במציאות
-Dialogue: 0,0:00:42.84,0:00:42.99,Main,,0,0,0,,‏{\c&H5AFF3C&}וזה
-Dialogue: 0,0:00:42.99,0:00:43.32,Main,,0,0,0,,‏{\c&HFFFFFF&}וזה {\c&H5AFF3C&}פשוט
-Dialogue: 0,0:00:43.32,0:00:43.64,Main,,0,0,0,,‏{\c&H5AFF3C&}נראה
-Dialogue: 0,0:00:43.84,0:00:44.14,Main,,0,0,0,,‏{\c&HFFFFFF&}נראה {\c&H5AFF3C&}מדהים
-Dialogue: 0,0:00:44.38,0:00:44.82,Main,,0,0,0,,‏{\c&H5AFF3C&}תקשיבו
-Dialogue: 0,0:00:44.82,0:00:45.14,Main,,0,0,0,,‏{\c&HFFFFFF&}תקשיבו {\c&H5AFF3C&}באמת
-Dialogue: 0,0:00:45.14,0:00:45.28,Main,,0,0,0,,‏{\c&H5AFF3C&}אני
-Dialogue: 0,0:00:45.28,0:00:45.46,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&H5AFF3C&}אוהב
-Dialogue: 0,0:00:45.46,0:00:45.56,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&HFFFFFF&}אוהב {\c&H5AFF3C&}פה
-Dialogue: 0,0:00:46.06,0:00:46.30,Main,,0,0,0,,‏{\c&H5AFF3C&}כל
-Dialogue: 0,0:00:46.30,0:00:46.58,Main,,0,0,0,,‏{\c&HFFFFFF&}כל {\c&H5AFF3C&}פרט
-Dialogue: 0,0:00:46.58,0:00:46.88,Main,,0,0,0,,‏{\c&HFFFFFF&}כל {\c&HFFFFFF&}פרט {\c&H5AFF3C&}בסט
-Dialogue: 0,0:00:48.38,0:00:48.64,Main,,0,0,0,,‏{\c&H5AFF3C&}וואו
-Dialogue: 0,0:00:49.60,0:00:49.72,Main,,0,0,0,,‏{\c&H5AFF3C&}יש
-Dialogue: 0,0:00:49.72,0:00:49.96,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}לנו
-Dialogue: 0,0:00:49.96,0:00:50.08,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&HFFFFFF&}לנו {\c&H5AFF3C&}פה
-Dialogue: 0,0:00:50.32,0:00:50.46,Main,,0,0,0,,‏{\c&H5AFF3C&}עוד
+Dialogue: 0,0:00:33.06,0:00:33.20,Main,,0,0,0,,‏{\c&H5AFF3C&}של {\c&HFFFFFF&}הסט
+Dialogue: 0,0:00:33.20,0:00:33.46,Main,,0,0,0,,‏{\c&HFFFFFF&}של {\c&H5AFF3C&}הסט
+Dialogue: 0,0:00:33.46,0:00:33.72,Main,,0,0,0,,‏{\c&H5AFF3C&}הוא {\c&HFFFFFF&}יגיע {\c&HFFFFFF&}ל-38
+Dialogue: 0,0:00:33.72,0:00:33.92,Main,,0,0,0,,‏{\c&HFFFFFF&}הוא {\c&H5AFF3C&}יגיע {\c&HFFFFFF&}ל-38
+Dialogue: 0,0:00:33.92,0:00:34.52,Main,,0,0,0,,‏{\c&HFFFFFF&}הוא {\c&HFFFFFF&}יגיע {\c&H5AFF3C&}ל-38
+Dialogue: 0,0:00:34.86,0:00:35.48,Main,,0,0,0,,‏{\c&H5AFF3C&}סנטימטר {\c&HFFFFFF&}גובה
+Dialogue: 0,0:00:35.48,0:00:35.76,Main,,0,0,0,,‏{\c&HFFFFFF&}סנטימטר {\c&H5AFF3C&}גובה
+Dialogue: 0,0:00:35.76,0:00:36.30,Main,,0,0,0,,‏{\c&H5AFF3C&}והוא {\c&HFFFFFF&}יהיה {\c&HFFFFFF&}17
+Dialogue: 0,0:00:36.30,0:00:36.66,Main,,0,0,0,,‏{\c&HFFFFFF&}והוא {\c&H5AFF3C&}יהיה {\c&HFFFFFF&}17
+Dialogue: 0,0:00:36.66,0:00:36.87,Main,,0,0,0,,‏{\c&HFFFFFF&}והוא {\c&HFFFFFF&}יהיה {\c&H5AFF3C&}17
+Dialogue: 0,0:00:36.89,0:00:37.40,Main,,0,0,0,,‏{\c&H5AFF3C&}סנטימטר {\c&HFFFFFF&}ברוחב
+Dialogue: 0,0:00:37.40,0:00:37.82,Main,,0,0,0,,‏{\c&HFFFFFF&}סנטימטר {\c&H5AFF3C&}ברוחב
+Dialogue: 0,0:00:38.16,0:00:38.29,Main,,0,0,0,,‏{\c&H5AFF3C&}זה {\c&HFFFFFF&}כמו {\c&HFFFFFF&}איירון
+Dialogue: 0,0:00:38.29,0:00:38.44,Main,,0,0,0,,‏{\c&HFFFFFF&}זה {\c&H5AFF3C&}כמו {\c&HFFFFFF&}איירון
+Dialogue: 0,0:00:38.44,0:00:38.88,Main,,0,0,0,,‏{\c&HFFFFFF&}זה {\c&HFFFFFF&}כמו {\c&H5AFF3C&}איירון
+Dialogue: 0,0:00:39.08,0:00:39.28,Main,,0,0,0,,‏{\c&H5AFF3C&}מן
+Dialogue: 0,0:00:39.28,0:00:39.56,Main,,0,0,0,,‏{\c&H5AFF3C&}MK3
+Dialogue: 0,0:00:40.37,0:00:40.72,Main,,0,0,0,,‏{\c&H5AFF3C&}ופה {\c&HFFFFFF&}אפשר {\c&HFFFFFF&}לראות
+Dialogue: 0,0:00:40.72,0:00:41.00,Main,,0,0,0,,‏{\c&HFFFFFF&}ופה {\c&H5AFF3C&}אפשר {\c&HFFFFFF&}לראות
+Dialogue: 0,0:00:41.00,0:00:41.24,Main,,0,0,0,,‏{\c&HFFFFFF&}ופה {\c&HFFFFFF&}אפשר {\c&H5AFF3C&}לראות
+Dialogue: 0,0:00:41.30,0:00:41.44,Main,,0,0,0,,‏{\c&H5AFF3C&}איך {\c&HFFFFFF&}הסט
+Dialogue: 0,0:00:41.44,0:00:41.72,Main,,0,0,0,,‏{\c&HFFFFFF&}איך {\c&H5AFF3C&}הסט
+Dialogue: 0,0:00:41.74,0:00:41.98,Main,,0,0,0,,‏{\c&H5AFF3C&}ייראה {\c&HFFFFFF&}במציאות
+Dialogue: 0,0:00:41.98,0:00:42.51,Main,,0,0,0,,‏{\c&HFFFFFF&}ייראה {\c&H5AFF3C&}במציאות
+Dialogue: 0,0:00:42.84,0:00:42.99,Main,,0,0,0,,‏{\c&H5AFF3C&}וזה {\c&HFFFFFF&}פשוט
+Dialogue: 0,0:00:42.99,0:00:43.22,Main,,0,0,0,,‏{\c&HFFFFFF&}וזה {\c&H5AFF3C&}פשוט
+Dialogue: 0,0:00:43.34,0:00:43.84,Main,,0,0,0,,‏{\c&H5AFF3C&}נראה {\c&HFFFFFF&}מדהים
+Dialogue: 0,0:00:43.84,0:00:44.16,Main,,0,0,0,,‏{\c&HFFFFFF&}נראה {\c&H5AFF3C&}מדהים
+Dialogue: 0,0:00:44.43,0:00:44.82,Main,,0,0,0,,‏{\c&H5AFF3C&}תקשיבו {\c&HFFFFFF&}באמת
+Dialogue: 0,0:00:44.82,0:00:45.02,Main,,0,0,0,,‏{\c&HFFFFFF&}תקשיבו {\c&H5AFF3C&}באמת
+Dialogue: 0,0:00:45.02,0:00:45.17,Main,,0,0,0,,‏{\c&H5AFF3C&}אני {\c&HFFFFFF&}אוהב {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:45.17,0:00:45.46,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&H5AFF3C&}אוהב {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:45.46,0:00:45.58,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&HFFFFFF&}אוהב {\c&H5AFF3C&}פה
+Dialogue: 0,0:00:46.10,0:00:46.30,Main,,0,0,0,,‏{\c&H5AFF3C&}כל {\c&HFFFFFF&}פרט {\c&HFFFFFF&}בסט
+Dialogue: 0,0:00:46.30,0:00:46.58,Main,,0,0,0,,‏{\c&HFFFFFF&}כל {\c&H5AFF3C&}פרט {\c&HFFFFFF&}בסט
+Dialogue: 0,0:00:46.58,0:00:46.90,Main,,0,0,0,,‏{\c&HFFFFFF&}כל {\c&HFFFFFF&}פרט {\c&H5AFF3C&}בסט
+Dialogue: 0,0:00:48.43,0:00:48.66,Main,,0,0,0,,‏{\c&H5AFF3C&}וואו
+Dialogue: 0,0:00:49.63,0:00:49.72,Main,,0,0,0,,‏{\c&H5AFF3C&}יש {\c&HFFFFFF&}לנו {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:49.72,0:00:49.96,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}לנו {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:49.96,0:00:50.10,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&HFFFFFF&}לנו {\c&H5AFF3C&}פה
+Dialogue: 0,0:00:50.32,0:00:50.46,Main,,0,0,0,,‏{\c&H5AFF3C&}עוד {\c&HFFFFFF&}זווית
 Dialogue: 0,0:00:50.46,0:00:50.70,Main,,0,0,0,,‏{\c&HFFFFFF&}עוד {\c&H5AFF3C&}זווית
-Dialogue: 0,0:00:50.70,0:00:50.92,Main,,0,0,0,,‏{\c&H5AFF3C&}שלו
-Dialogue: 0,0:00:50.92,0:00:51.30,Main,,0,0,0,,‏{\c&HFFFFFF&}שלו {\c&H5AFF3C&}מהצד
-Dialogue: 0,0:00:51.52,0:00:51.80,Main,,0,0,0,,‏{\c&H5AFF3C&}וגם
-Dialogue: 0,0:00:51.80,0:00:51.92,Main,,0,0,0,,‏{\c&HFFFFFF&}וגם {\c&H5AFF3C&}פה
+Dialogue: 0,0:00:50.70,0:00:50.92,Main,,0,0,0,,‏{\c&H5AFF3C&}שלו {\c&HFFFFFF&}מהצד
+Dialogue: 0,0:00:50.92,0:00:51.32,Main,,0,0,0,,‏{\c&HFFFFFF&}שלו {\c&H5AFF3C&}מהצד
+Dialogue: 0,0:00:51.56,0:00:51.80,Main,,0,0,0,,‏{\c&H5AFF3C&}וגם {\c&HFFFFFF&}פה {\c&HFFFFFF&}זו
+Dialogue: 0,0:00:51.80,0:00:51.92,Main,,0,0,0,,‏{\c&HFFFFFF&}וגם {\c&H5AFF3C&}פה {\c&HFFFFFF&}זו
 Dialogue: 0,0:00:51.92,0:00:52.02,Main,,0,0,0,,‏{\c&HFFFFFF&}וגם {\c&HFFFFFF&}פה {\c&H5AFF3C&}זו
-Dialogue: 0,0:00:52.02,0:00:52.34,Main,,0,0,0,,‏{\c&H5AFF3C&}אחרת
-Dialogue: 0,0:00:52.34,0:00:52.44,Main,,0,0,0,,‏{\c&HFFFFFF&}אחרת {\c&H5AFF3C&}עם
-Dialogue: 0,0:00:52.44,0:00:52.84,Main,,0,0,0,,‏{\c&HFFFFFF&}אחרת {\c&HFFFFFF&}עם {\c&H5AFF3C&}הידיים
-Dialogue: 0,0:00:53.54,0:00:53.76,Main,,0,0,0,,‏{\c&H5AFF3C&}ויש
-Dialogue: 0,0:00:53.76,0:00:54.02,Main,,0,0,0,,‏{\c&HFFFFFF&}ויש {\c&H5AFF3C&}לנו
-Dialogue: 0,0:00:54.02,0:00:54.14,Main,,0,0,0,,‏{\c&HFFFFFF&}ויש {\c&HFFFFFF&}לנו {\c&H5AFF3C&}פה
-Dialogue: 0,0:00:54.50,0:00:54.66,Main,,0,0,0,,‏{\c&H5AFF3C&}את
-Dialogue: 0,0:00:54.66,0:00:55.12,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הקסם
-Dialogue: 0,0:00:55.12,0:00:55.52,Main,,0,0,0,,‏{\c&H5AFF3C&}הירוק
+Dialogue: 0,0:00:52.02,0:00:52.34,Main,,0,0,0,,‏{\c&H5AFF3C&}אחרת {\c&HFFFFFF&}עם {\c&HFFFFFF&}הידיים
+Dialogue: 0,0:00:52.34,0:00:52.44,Main,,0,0,0,,‏{\c&HFFFFFF&}אחרת {\c&H5AFF3C&}עם {\c&HFFFFFF&}הידיים
+Dialogue: 0,0:00:52.44,0:00:52.86,Main,,0,0,0,,‏{\c&HFFFFFF&}אחרת {\c&HFFFFFF&}עם {\c&H5AFF3C&}הידיים
+Dialogue: 0,0:00:53.55,0:00:53.76,Main,,0,0,0,,‏{\c&H5AFF3C&}ויש {\c&HFFFFFF&}לנו {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:53.76,0:00:54.02,Main,,0,0,0,,‏{\c&HFFFFFF&}ויש {\c&H5AFF3C&}לנו {\c&HFFFFFF&}פה
+Dialogue: 0,0:00:54.02,0:00:54.16,Main,,0,0,0,,‏{\c&HFFFFFF&}ויש {\c&HFFFFFF&}לנו {\c&H5AFF3C&}פה
+Dialogue: 0,0:00:54.50,0:00:54.66,Main,,0,0,0,,‏{\c&H5AFF3C&}את {\c&HFFFFFF&}הקסם
+Dialogue: 0,0:00:54.66,0:00:55.10,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הקסם
+Dialogue: 0,0:00:55.12,0:00:55.52,Main,,0,0,0,,‏{\c&H5AFF3C&}הירוק {\c&HFFFFFF&}שלו
 Dialogue: 0,0:00:55.52,0:00:55.76,Main,,0,0,0,,‏{\c&HFFFFFF&}הירוק {\c&H5AFF3C&}שלו
-Dialogue: 0,0:00:55.76,0:00:56.10,Main,,0,0,0,,‏{\c&H5AFF3C&}יוצא
-Dialogue: 0,0:00:56.10,0:00:56.68,Main,,0,0,0,,‏{\c&HFFFFFF&}יוצא {\c&H5AFF3C&}מהידיים
+Dialogue: 0,0:00:55.76,0:00:56.10,Main,,0,0,0,,‏{\c&H5AFF3C&}יוצא {\c&HFFFFFF&}מהידיים {\c&HFFFFFF&}שלו
+Dialogue: 0,0:00:56.10,0:00:56.68,Main,,0,0,0,,‏{\c&HFFFFFF&}יוצא {\c&H5AFF3C&}מהידיים {\c&HFFFFFF&}שלו
 Dialogue: 0,0:00:56.68,0:00:56.88,Main,,0,0,0,,‏{\c&HFFFFFF&}יוצא {\c&HFFFFFF&}מהידיים {\c&H5AFF3C&}שלו
-Dialogue: 0,0:00:56.88,0:00:57.40,Main,,0,0,0,,‏{\c&H5AFF3C&}וזה
-Dialogue: 0,0:00:57.40,0:00:57.66,Main,,0,0,0,,‏{\c&HFFFFFF&}וזה {\c&H5AFF3C&}פשוט
-Dialogue: 0,0:00:57.66,0:00:58.10,Main,,0,0,0,,‏{\c&HFFFFFF&}וזה {\c&HFFFFFF&}פשוט {\c&H5AFF3C&}מגניב
-Dialogue: 0,0:00:59.00,0:00:59.12,Main,,0,0,0,,‏{\c&H5AFF3C&}פה
-Dialogue: 0,0:00:59.12,0:00:59.22,Main,,0,0,0,,‏{\c&HFFFFFF&}פה {\c&H5AFF3C&}יש
+Dialogue: 0,0:00:56.88,0:00:57.12,Main,,0,0,0,,‏{\c&H5AFF3C&}וזה
+Dialogue: 0,0:00:57.46,0:00:57.66,Main,,0,0,0,,‏{\c&H5AFF3C&}פשוט {\c&HFFFFFF&}מגניב
+Dialogue: 0,0:00:57.66,0:00:58.12,Main,,0,0,0,,‏{\c&HFFFFFF&}פשוט {\c&H5AFF3C&}מגניב
+Dialogue: 0,0:00:59.00,0:00:59.12,Main,,0,0,0,,‏{\c&H5AFF3C&}פה {\c&HFFFFFF&}יש {\c&HFFFFFF&}לנו
+Dialogue: 0,0:00:59.12,0:00:59.22,Main,,0,0,0,,‏{\c&HFFFFFF&}פה {\c&H5AFF3C&}יש {\c&HFFFFFF&}לנו
 Dialogue: 0,0:00:59.22,0:00:59.38,Main,,0,0,0,,‏{\c&HFFFFFF&}פה {\c&HFFFFFF&}יש {\c&H5AFF3C&}לנו
-Dialogue: 0,0:00:59.38,0:00:59.54,Main,,0,0,0,,‏{\c&H5AFF3C&}עוד
-Dialogue: 0,0:00:59.54,0:00:59.90,Main,,0,0,0,,‏{\c&HFFFFFF&}עוד {\c&H5AFF3C&}זווית
-Dialogue: 0,0:01:01.00,0:01:01.40,Main,,0,0,0,,‏{\c&H5AFF3C&}וזה
-Dialogue: 0,0:01:01.40,0:01:01.66,Main,,0,0,0,,‏{\c&HFFFFFF&}וזה {\c&H5AFF3C&}המיני
+Dialogue: 0,0:00:59.38,0:00:59.54,Main,,0,0,0,,‏{\c&H5AFF3C&}עוד {\c&HFFFFFF&}זווית
+Dialogue: 0,0:00:59.54,0:00:59.92,Main,,0,0,0,,‏{\c&HFFFFFF&}עוד {\c&H5AFF3C&}זווית
+Dialogue: 0,0:01:01.03,0:01:01.40,Main,,0,0,0,,‏{\c&H5AFF3C&}וזה {\c&HFFFFFF&}המיני {\c&HFFFFFF&}פיגר
+Dialogue: 0,0:01:01.40,0:01:01.66,Main,,0,0,0,,‏{\c&HFFFFFF&}וזה {\c&H5AFF3C&}המיני {\c&HFFFFFF&}פיגר
 Dialogue: 0,0:01:01.66,0:01:01.90,Main,,0,0,0,,‏{\c&HFFFFFF&}וזה {\c&HFFFFFF&}המיני {\c&H5AFF3C&}פיגר
-Dialogue: 0,0:01:01.90,0:01:02.34,Main,,0,0,0,,‏{\c&H5AFF3C&}שנקבל
-Dialogue: 0,0:01:02.34,0:01:02.44,Main,,0,0,0,,‏{\c&HFFFFFF&}שנקבל {\c&H5AFF3C&}עם
-Dialogue: 0,0:01:02.44,0:01:03.14,Main,,0,0,0,,‏{\c&HFFFFFF&}שנקבל {\c&HFFFFFF&}עם {\c&H5AFF3C&}הסט
-Dialogue: 0,0:01:03.14,0:01:03.29,Main,,0,0,0,,‏{\c&H5AFF3C&}זה
-Dialogue: 0,0:01:03.29,0:01:03.48,Main,,0,0,0,,‏{\c&HFFFFFF&}זה {\c&H5AFF3C&}בעצם
-Dialogue: 0,0:01:03.70,0:01:04.24,Main,,0,0,0,,‏{\c&H5AFF3C&}הלורד
-Dialogue: 0,0:01:04.24,0:01:04.46,Main,,0,0,0,,‏{\c&HFFFFFF&}הלורד {\c&H5AFF3C&}דום
-Dialogue: 0,0:01:04.92,0:01:05.32,Main,,0,0,0,,‏{\c&H5AFF3C&}וממש
-Dialogue: 0,0:01:05.32,0:01:05.58,Main,,0,0,0,,‏{\c&HFFFFFF&}וממש {\c&H5AFF3C&}ממש
-Dialogue: 0,0:01:05.58,0:01:05.76,Main,,0,0,0,,‏{\c&HFFFFFF&}וממש {\c&HFFFFFF&}ממש {\c&H5AFF3C&}אהבתי
-Dialogue: 0,0:01:05.76,0:01:05.84,Main,,0,0,0,,‏{\c&H5AFF3C&}את
-Dialogue: 0,0:01:05.84,0:01:06.14,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הפיגר
-Dialogue: 0,0:01:06.14,0:01:06.34,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&HFFFFFF&}הפיגר {\c&H5AFF3C&}הזה
-Dialogue: 0,0:01:06.34,0:01:06.43,Main,,0,0,0,,‏{\c&H5AFF3C&}יש
-Dialogue: 0,0:01:06.43,0:01:06.58,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}לי
-Dialogue: 0,0:01:06.58,0:01:06.73,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&HFFFFFF&}לי {\c&H5AFF3C&}כבר
-Dialogue: 0,0:01:06.73,0:01:06.88,Main,,0,0,0,,‏{\c&H5AFF3C&}את
-Dialogue: 0,0:01:06.88,0:01:07.03,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}כל
-Dialogue: 0,0:01:07.03,0:01:07.18,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&HFFFFFF&}כל {\c&H5AFF3C&}המיני
-Dialogue: 0,0:01:07.18,0:01:07.40,Main,,0,0,0,,‏{\c&H5AFF3C&}פיגר
-Dialogue: 0,0:01:07.40,0:01:07.54,Main,,0,0,0,,‏{\c&HFFFFFF&}פיגר {\c&H5AFF3C&}של
-Dialogue: 0,0:01:07.54,0:01:07.86,Main,,0,0,0,,‏{\c&H5AFF3C&}דוקטור
-Dialogue: 0,0:01:07.86,0:01:08.04,Main,,0,0,0,,‏{\c&HFFFFFF&}דוקטור {\c&H5AFF3C&}דום
-Dialogue: 0,0:01:08.56,0:01:08.80,Main,,0,0,0,,‏{\c&H5AFF3C&}ממש
-Dialogue: 0,0:01:08.80,0:01:09.00,Main,,0,0,0,,‏{\c&HFFFFFF&}ממש {\c&H5AFF3C&}אהבתי
-Dialogue: 0,0:01:09.00,0:01:09.10,Main,,0,0,0,,‏{\c&H5AFF3C&}את
-Dialogue: 0,0:01:09.10,0:01:09.60,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הטורסו
-Dialogue: 0,0:01:09.60,0:01:09.74,Main,,0,0,0,,‏{\c&H5AFF3C&}את
-Dialogue: 0,0:01:09.74,0:01:10.22,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הרגליים
-Dialogue: 0,0:01:10.52,0:01:10.78,Main,,0,0,0,,‏{\c&H5AFF3C&}קצת
-Dialogue: 0,0:01:10.78,0:01:11.08,Main,,0,0,0,,‏{\c&HFFFFFF&}קצת {\c&H5AFF3C&}באסה
-Dialogue: 0,0:01:11.08,0:01:11.64,Main,,0,0,0,,‏{\c&HFFFFFF&}קצת {\c&HFFFFFF&}באסה {\c&H5AFF3C&}שאין
-Dialogue: 0,0:01:11.64,0:01:12.06,Main,,0,0,0,,‏{\c&H5AFF3C&}הדפס
-Dialogue: 0,0:01:12.06,0:01:12.22,Main,,0,0,0,,‏{\c&HFFFFFF&}הדפס {\c&H5AFF3C&}על
-Dialogue: 0,0:01:12.22,0:01:12.69,Main,,0,0,0,,‏{\c&HFFFFFF&}הדפס {\c&HFFFFFF&}על {\c&H5AFF3C&}הידיים
-Dialogue: 0,0:01:12.93,0:01:13.44,Main,,0,0,0,,‏{\c&HFFFFFF&}הדפס {\c&HFFFFFF&}על {\c&H5AFF3C&}הידיים
-Dialogue: 0,0:01:14.00,0:01:14.18,Main,,0,0,0,,‏{\c&H5AFF3C&}אבל
-Dialogue: 0,0:01:14.18,0:01:14.26,Main,,0,0,0,,‏{\c&HFFFFFF&}אבל {\c&H5AFF3C&}זה
-Dialogue: 0,0:01:14.26,0:01:14.76,Main,,0,0,0,,‏{\c&HFFFFFF&}אבל {\c&HFFFFFF&}זה {\c&H5AFF3C&}סבבה
-Dialogue: 0,0:01:15.00,0:01:15.28,Main,,0,0,0,,‏{\c&H5AFF3C&}ממש
-Dialogue: 0,0:01:15.28,0:01:15.46,Main,,0,0,0,,‏{\c&HFFFFFF&}ממש {\c&H5AFF3C&}ממש
-Dialogue: 0,0:01:15.46,0:01:15.82,Main,,0,0,0,,‏{\c&HFFFFFF&}ממש {\c&HFFFFFF&}ממש {\c&H5AFF3C&}אהבתי
-Dialogue: 0,0:01:16.90,0:01:17.48,Main,,0,0,0,,‏{\c&H5AFF3C&}בקיצור
-Dialogue: 0,0:01:17.48,0:01:17.66,Main,,0,0,0,,‏{\c&HFFFFFF&}בקיצור {\c&H5AFF3C&}אני
-Dialogue: 0,0:01:17.66,0:01:18.00,Main,,0,0,0,,‏{\c&HFFFFFF&}בקיצור {\c&HFFFFFF&}אני {\c&H5AFF3C&}סופר
-Dialogue: 0,0:01:18.00,0:01:18.44,Main,,0,0,0,,‏{\c&H5AFF3C&}מתרגש
-Dialogue: 0,0:01:18.44,0:01:18.74,Main,,0,0,0,,‏{\c&HFFFFFF&}מתרגש {\c&H5AFF3C&}לסט
-Dialogue: 0,0:01:18.74,0:01:19.02,Main,,0,0,0,,‏{\c&HFFFFFF&}מתרגש {\c&HFFFFFF&}לסט {\c&H5AFF3C&}הזה
-Dialogue: 0,0:01:19.02,0:01:19.20,Main,,0,0,0,,‏{\c&H5AFF3C&}יש
-Dialogue: 0,0:01:19.20,0:01:19.46,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}מצב
-Dialogue: 0,0:01:19.70,0:01:20.02,Main,,0,0,0,,‏{\c&H5AFF3C&}מאוד
-Dialogue: 0,0:01:20.02,0:01:20.32,Main,,0,0,0,,‏{\c&HFFFFFF&}מאוד {\c&H5AFF3C&}גדול
-Dialogue: 0,0:01:20.32,0:01:20.48,Main,,0,0,0,,‏{\c&H5AFF3C&}שזה
-Dialogue: 0,0:01:20.48,0:01:20.74,Main,,0,0,0,,‏{\c&HFFFFFF&}שזה {\c&H5AFF3C&}הסט
-Dialogue: 0,0:01:20.74,0:01:21.04,Main,,0,0,0,,‏{\c&HFFFFFF&}שזה {\c&HFFFFFF&}הסט {\c&H5AFF3C&}שאני
-Dialogue: 0,0:01:21.04,0:01:21.28,Main,,0,0,0,,‏{\c&H5AFF3C&}הכי
-Dialogue: 0,0:01:21.28,0:01:21.62,Main,,0,0,0,,‏{\c&HFFFFFF&}הכי {\c&H5AFF3C&}מחכה
+Dialogue: 0,0:01:01.90,0:01:02.34,Main,,0,0,0,,‏{\c&H5AFF3C&}שנקבל {\c&HFFFFFF&}עם {\c&HFFFFFF&}הסט
+Dialogue: 0,0:01:02.34,0:01:02.44,Main,,0,0,0,,‏{\c&HFFFFFF&}שנקבל {\c&H5AFF3C&}עם {\c&HFFFFFF&}הסט
+Dialogue: 0,0:01:02.44,0:01:02.83,Main,,0,0,0,,‏{\c&HFFFFFF&}שנקבל {\c&HFFFFFF&}עם {\c&H5AFF3C&}הסט
+Dialogue: 0,0:01:03.14,0:01:03.29,Main,,0,0,0,,‏{\c&H5AFF3C&}זה {\c&HFFFFFF&}בעצם
+Dialogue: 0,0:01:03.29,0:01:03.42,Main,,0,0,0,,‏{\c&HFFFFFF&}זה {\c&H5AFF3C&}בעצם
+Dialogue: 0,0:01:03.75,0:01:04.08,Main,,0,0,0,,‏{\c&H5AFF3C&}הלורד
+Dialogue: 0,0:01:04.32,0:01:04.42,Main,,0,0,0,,‏{\c&H5AFF3C&}דום
+Dialogue: 0,0:01:04.42,0:01:04.61,Main,,0,0,0,,‏{\c&H5AFF3C&}וממש
+Dialogue: 0,0:01:05.32,0:01:05.58,Main,,0,0,0,,‏{\c&H5AFF3C&}ממש {\c&HFFFFFF&}אהבתי {\c&HFFFFFF&}את
+Dialogue: 0,0:01:05.58,0:01:05.76,Main,,0,0,0,,‏{\c&HFFFFFF&}ממש {\c&H5AFF3C&}אהבתי {\c&HFFFFFF&}את
+Dialogue: 0,0:01:05.76,0:01:05.84,Main,,0,0,0,,‏{\c&HFFFFFF&}ממש {\c&HFFFFFF&}אהבתי {\c&H5AFF3C&}את
+Dialogue: 0,0:01:05.84,0:01:06.14,Main,,0,0,0,,‏{\c&H5AFF3C&}הפיגר {\c&HFFFFFF&}הזה
+Dialogue: 0,0:01:06.14,0:01:06.28,Main,,0,0,0,,‏{\c&HFFFFFF&}הפיגר {\c&H5AFF3C&}הזה
+Dialogue: 0,0:01:06.28,0:01:06.43,Main,,0,0,0,,‏{\c&H5AFF3C&}יש {\c&HFFFFFF&}לי {\c&HFFFFFF&}כבר
+Dialogue: 0,0:01:06.43,0:01:06.58,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}לי {\c&HFFFFFF&}כבר
+Dialogue: 0,0:01:06.58,0:01:06.71,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&HFFFFFF&}לי {\c&H5AFF3C&}כבר
+Dialogue: 0,0:01:06.80,0:01:06.88,Main,,0,0,0,,‏{\c&H5AFF3C&}את {\c&HFFFFFF&}כל {\c&HFFFFFF&}המיני
+Dialogue: 0,0:01:06.88,0:01:07.03,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}כל {\c&HFFFFFF&}המיני
+Dialogue: 0,0:01:07.03,0:01:07.10,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&HFFFFFF&}כל {\c&H5AFF3C&}המיני
+Dialogue: 0,0:01:07.12,0:01:07.40,Main,,0,0,0,,‏{\c&H5AFF3C&}פיגר {\c&HFFFFFF&}של
+Dialogue: 0,0:01:07.40,0:01:07.52,Main,,0,0,0,,‏{\c&HFFFFFF&}פיגר {\c&H5AFF3C&}של
+Dialogue: 0,0:01:07.54,0:01:07.86,Main,,0,0,0,,‏{\c&H5AFF3C&}דוקטור {\c&HFFFFFF&}דום
+Dialogue: 0,0:01:07.86,0:01:08.06,Main,,0,0,0,,‏{\c&HFFFFFF&}דוקטור {\c&H5AFF3C&}דום
+Dialogue: 0,0:01:08.62,0:01:08.80,Main,,0,0,0,,‏{\c&H5AFF3C&}ממש {\c&HFFFFFF&}אהבתי
+Dialogue: 0,0:01:08.80,0:01:09.02,Main,,0,0,0,,‏{\c&HFFFFFF&}ממש {\c&H5AFF3C&}אהבתי
+Dialogue: 0,0:01:09.02,0:01:09.14,Main,,0,0,0,,‏{\c&H5AFF3C&}את {\c&HFFFFFF&}הטורסו
+Dialogue: 0,0:01:09.14,0:01:09.59,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הטורסו
+Dialogue: 0,0:01:09.60,0:01:09.77,Main,,0,0,0,,‏{\c&H5AFF3C&}את {\c&HFFFFFF&}הרגליים
+Dialogue: 0,0:01:09.77,0:01:10.24,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הרגליים
+Dialogue: 0,0:01:10.52,0:01:10.78,Main,,0,0,0,,‏{\c&H5AFF3C&}קצת {\c&HFFFFFF&}באסה
+Dialogue: 0,0:01:10.78,0:01:11.06,Main,,0,0,0,,‏{\c&HFFFFFF&}קצת {\c&H5AFF3C&}באסה
+Dialogue: 0,0:01:11.08,0:01:11.67,Main,,0,0,0,,‏{\c&H5AFF3C&}שאין {\c&HFFFFFF&}הדפס
+Dialogue: 0,0:01:11.67,0:01:11.84,Main,,0,0,0,,‏{\c&HFFFFFF&}שאין {\c&H5AFF3C&}הדפס
+Dialogue: 0,0:01:12.06,0:01:12.22,Main,,0,0,0,,‏{\c&H5AFF3C&}על {\c&HFFFFFF&}הידיים
+Dialogue: 0,0:01:12.22,0:01:12.66,Main,,0,0,0,,‏{\c&HFFFFFF&}על {\c&H5AFF3C&}הידיים
+Dialogue: 0,0:01:14.06,0:01:14.18,Main,,0,0,0,,‏{\c&H5AFF3C&}אבל {\c&HFFFFFF&}זה {\c&HFFFFFF&}סבבה
+Dialogue: 0,0:01:14.18,0:01:14.26,Main,,0,0,0,,‏{\c&HFFFFFF&}אבל {\c&H5AFF3C&}זה {\c&HFFFFFF&}סבבה
+Dialogue: 0,0:01:14.26,0:01:14.73,Main,,0,0,0,,‏{\c&HFFFFFF&}אבל {\c&HFFFFFF&}זה {\c&H5AFF3C&}סבבה
+Dialogue: 0,0:01:15.04,0:01:15.28,Main,,0,0,0,,‏{\c&H5AFF3C&}ממש {\c&HFFFFFF&}ממש {\c&HFFFFFF&}אהבתי
+Dialogue: 0,0:01:15.28,0:01:15.46,Main,,0,0,0,,‏{\c&HFFFFFF&}ממש {\c&H5AFF3C&}ממש {\c&HFFFFFF&}אהבתי
+Dialogue: 0,0:01:15.46,0:01:15.74,Main,,0,0,0,,‏{\c&HFFFFFF&}ממש {\c&HFFFFFF&}ממש {\c&H5AFF3C&}אהבתי
+Dialogue: 0,0:01:16.94,0:01:17.38,Main,,0,0,0,,‏{\c&H5AFF3C&}בקיצור
+Dialogue: 0,0:01:17.51,0:01:17.66,Main,,0,0,0,,‏{\c&H5AFF3C&}אני {\c&HFFFFFF&}סופר {\c&HFFFFFF&}מתרגש
+Dialogue: 0,0:01:17.66,0:01:18.00,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&H5AFF3C&}סופר {\c&HFFFFFF&}מתרגש
+Dialogue: 0,0:01:18.00,0:01:18.38,Main,,0,0,0,,‏{\c&HFFFFFF&}אני {\c&HFFFFFF&}סופר {\c&H5AFF3C&}מתרגש
+Dialogue: 0,0:01:18.44,0:01:18.76,Main,,0,0,0,,‏{\c&H5AFF3C&}לסט {\c&HFFFFFF&}הזה
+Dialogue: 0,0:01:18.76,0:01:18.91,Main,,0,0,0,,‏{\c&HFFFFFF&}לסט {\c&H5AFF3C&}הזה
+Dialogue: 0,0:01:19.02,0:01:19.21,Main,,0,0,0,,‏{\c&H5AFF3C&}יש {\c&HFFFFFF&}מצב
+Dialogue: 0,0:01:19.21,0:01:19.48,Main,,0,0,0,,‏{\c&HFFFFFF&}יש {\c&H5AFF3C&}מצב
+Dialogue: 0,0:01:19.72,0:01:20.02,Main,,0,0,0,,‏{\c&H5AFF3C&}מאוד {\c&HFFFFFF&}גדול
+Dialogue: 0,0:01:20.02,0:01:20.29,Main,,0,0,0,,‏{\c&HFFFFFF&}מאוד {\c&H5AFF3C&}גדול
+Dialogue: 0,0:01:20.32,0:01:20.48,Main,,0,0,0,,‏{\c&H5AFF3C&}שזה {\c&HFFFFFF&}הסט {\c&HFFFFFF&}שאני
+Dialogue: 0,0:01:20.48,0:01:20.73,Main,,0,0,0,,‏{\c&HFFFFFF&}שזה {\c&H5AFF3C&}הסט {\c&HFFFFFF&}שאני
+Dialogue: 0,0:01:20.73,0:01:20.98,Main,,0,0,0,,‏{\c&HFFFFFF&}שזה {\c&HFFFFFF&}הסט {\c&H5AFF3C&}שאני
+Dialogue: 0,0:01:21.04,0:01:21.28,Main,,0,0,0,,‏{\c&H5AFF3C&}הכי {\c&HFFFFFF&}מחכה {\c&HFFFFFF&}לו
+Dialogue: 0,0:01:21.28,0:01:21.62,Main,,0,0,0,,‏{\c&HFFFFFF&}הכי {\c&H5AFF3C&}מחכה {\c&HFFFFFF&}לו
 Dialogue: 0,0:01:21.62,0:01:21.74,Main,,0,0,0,,‏{\c&HFFFFFF&}הכי {\c&HFFFFFF&}מחכה {\c&H5AFF3C&}לו
-Dialogue: 0,0:01:21.74,0:01:21.88,Main,,0,0,0,,‏{\c&H5AFF3C&}כל
+Dialogue: 0,0:01:21.74,0:01:21.88,Main,,0,0,0,,‏{\c&H5AFF3C&}כל {\c&HFFFFFF&}השנה
 Dialogue: 0,0:01:21.88,0:01:22.18,Main,,0,0,0,,‏{\c&HFFFFFF&}כל {\c&H5AFF3C&}השנה
-Dialogue: 0,0:01:22.18,0:01:22.40,Main,,0,0,0,,‏{\c&H5AFF3C&}הוא
-Dialogue: 0,0:01:22.82,0:01:23.02,Main,,0,0,0,,‏{\c&HFFFFFF&}הוא {\c&H5AFF3C&}הולך
-Dialogue: 0,0:01:23.02,0:01:23.62,Main,,0,0,0,,‏{\c&HFFFFFF&}הוא {\c&HFFFFFF&}הולך {\c&H5AFF3C&}להזכיר
-Dialogue: 0,0:01:23.62,0:01:23.76,Main,,0,0,0,,‏{\c&H5AFF3C&}את
-Dialogue: 0,0:01:23.76,0:01:24.00,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&H5AFF3C&}הסט
-Dialogue: 0,0:01:24.00,0:01:24.26,Main,,0,0,0,,‏{\c&HFFFFFF&}את {\c&HFFFFFF&}הסט {\c&H5AFF3C&}הזה
-Dialogue: 0,0:01:24.62,0:01:24.80,Main,,0,0,0,,‏{\c&H5AFF3C&}של
-Dialogue: 0,0:01:24.80,0:01:25.12,Main,,0,0,0,,‏{\c&HFFFFFF&}של {\c&H5AFF3C&}איירון
-Dialogue: 0,0:01:25.56,0:01:25.80,Main,,0,0,0,,‏{\c&HFFFFFF&}של {\c&HFFFFFF&}איירון {\c&H5AFF3C&}מן
-Dialogue: 0,0:01:25.80,0:01:26.00,Main,,0,0,0,,‏{\c&H5AFF3C&}מבחינת
-Dialogue: 0,0:01:26.00,0:01:26.50,Main,,0,0,0,,‏{\c&HFFFFFF&}מבחינת {\c&H5AFF3C&}הגדלים
-Dialogue: 0,0:01:26.50,0:01:26.62,Main,,0,0,0,,‏{\c&H5AFF3C&}והם
-Dialogue: 0,0:01:26.62,0:01:26.86,Main,,0,0,0,,‏{\c&HFFFFFF&}והם {\c&H5AFF3C&}הולכים
-Dialogue: 0,0:01:26.86,0:01:27.14,Main,,0,0,0,,‏{\c&H5AFF3C&}לשבת
-Dialogue: 0,0:01:27.14,0:01:27.54,Main,,0,0,0,,‏{\c&HFFFFFF&}לשבת {\c&H5AFF3C&}ביחד
-Dialogue: 0,0:01:27.54,0:01:27.82,Main,,0,0,0,,‏{\c&H5AFF3C&}פשוט
-Dialogue: 0,0:01:27.82,0:01:28.08,Main,,0,0,0,,‏{\c&HFFFFFF&}פשוט {\c&H5AFF3C&}מדהים
-Dialogue: 0,0:01:28.86,0:01:29.00,Main,,0,0,0,,‏{\c&H5AFF3C&}אז
-Dialogue: 0,0:01:29.00,0:01:29.08,Main,,0,0,0,,‏{\c&HFFFFFF&}אז {\c&H5AFF3C&}מה
-Dialogue: 0,0:01:29.08,0:01:29.40,Main,,0,0,0,,‏{\c&HFFFFFF&}אז {\c&HFFFFFF&}מה {\c&H5AFF3C&}איתכם
-Dialogue: 0,0:01:29.78,0:01:30.10,Main,,0,0,0,,‏{\c&H5AFF3C&}דוקטור
-Dialogue: 0,0:01:30.10,0:01:30.36,Main,,0,0,0,,‏{\c&HFFFFFF&}דוקטור {\c&H5AFF3C&}דום?
+Dialogue: 0,0:01:22.18,0:01:22.39,Main,,0,0,0,,‏{\c&H5AFF3C&}הוא
+Dialogue: 0,0:01:22.83,0:01:23.02,Main,,0,0,0,,‏{\c&H5AFF3C&}הולך {\c&HFFFFFF&}להזכיר {\c&HFFFFFF&}את
+Dialogue: 0,0:01:23.02,0:01:23.62,Main,,0,0,0,,‏{\c&HFFFFFF&}הולך {\c&H5AFF3C&}להזכיר {\c&HFFFFFF&}את
+Dialogue: 0,0:01:23.62,0:01:23.80,Main,,0,0,0,,‏{\c&HFFFFFF&}הולך {\c&HFFFFFF&}להזכיר {\c&H5AFF3C&}את
+Dialogue: 0,0:01:23.85,0:01:24.00,Main,,0,0,0,,‏{\c&H5AFF3C&}הסט {\c&HFFFFFF&}הזה
+Dialogue: 0,0:01:24.00,0:01:24.28,Main,,0,0,0,,‏{\c&HFFFFFF&}הסט {\c&H5AFF3C&}הזה
+Dialogue: 0,0:01:24.62,0:01:24.80,Main,,0,0,0,,‏{\c&H5AFF3C&}של {\c&HFFFFFF&}איירון
+Dialogue: 0,0:01:24.80,0:01:25.14,Main,,0,0,0,,‏{\c&HFFFFFF&}של {\c&H5AFF3C&}איירון
+Dialogue: 0,0:01:25.64,0:01:25.80,Main,,0,0,0,,‏{\c&H5AFF3C&}מן
+Dialogue: 0,0:01:25.80,0:01:25.96,Main,,0,0,0,,‏{\c&H5AFF3C&}מבחינת {\c&HFFFFFF&}הגדלים
+Dialogue: 0,0:01:25.96,0:01:26.34,Main,,0,0,0,,‏{\c&HFFFFFF&}מבחינת {\c&H5AFF3C&}הגדלים
+Dialogue: 0,0:01:26.34,0:01:26.56,Main,,0,0,0,,‏{\c&H5AFF3C&}והם {\c&HFFFFFF&}הולכים
+Dialogue: 0,0:01:26.56,0:01:26.81,Main,,0,0,0,,‏{\c&HFFFFFF&}והם {\c&H5AFF3C&}הולכים
+Dialogue: 0,0:01:26.81,0:01:27.14,Main,,0,0,0,,‏{\c&H5AFF3C&}לשבת {\c&HFFFFFF&}ביחד
+Dialogue: 0,0:01:27.14,0:01:27.46,Main,,0,0,0,,‏{\c&HFFFFFF&}לשבת {\c&H5AFF3C&}ביחד
+Dialogue: 0,0:01:27.63,0:01:27.82,Main,,0,0,0,,‏{\c&H5AFF3C&}פשוט {\c&HFFFFFF&}מדהים
+Dialogue: 0,0:01:27.82,0:01:28.10,Main,,0,0,0,,‏{\c&HFFFFFF&}פשוט {\c&H5AFF3C&}מדהים
+Dialogue: 0,0:01:28.86,0:01:29.00,Main,,0,0,0,,‏{\c&H5AFF3C&}אז {\c&HFFFFFF&}מה {\c&HFFFFFF&}איתכם
+Dialogue: 0,0:01:29.00,0:01:29.08,Main,,0,0,0,,‏{\c&HFFFFFF&}אז {\c&H5AFF3C&}מה {\c&HFFFFFF&}איתכם
+Dialogue: 0,0:01:29.08,0:01:29.42,Main,,0,0,0,,‏{\c&HFFFFFF&}אז {\c&HFFFFFF&}מה {\c&H5AFF3C&}איתכם
+Dialogue: 0,0:01:29.83,0:01:30.10,Main,,0,0,0,,‏{\c&H5AFF3C&}דוקטור {\c&HFFFFFF&}דום?
+Dialogue: 0,0:01:30.10,0:01:30.38,Main,,0,0,0,,‏{\c&HFFFFFF&}דוקטור {\c&H5AFF3C&}דום?

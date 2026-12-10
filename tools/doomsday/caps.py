@@ -1,86 +1,91 @@
-"""Karaoke captions (lego-store-tour rules): Heebo Black 96, spoken word yellow, one line <=3 words, MarginV 360."""
-import json, math, sys
+"""Karaoke captions v3: fixed lines of 1-3 words that break at every pause (never repeat a word),
+word times = forced alignment trimmed to real voiced audio, active word in Doom green."""
+import json, math, sys, numpy as np
 W = "/tmp/claude-0/s/198982056563/scratchpad/work/"
 P = json.load(open(W + "phrases.json")); A = json.load(open(W + "aligned.json"))
-sp = json.load(open(W + "speech.json"))
-GOLD, WHITE = "&H5AFF3C&", "&HFFFFFF&"  # active word: Doom green
-FIX = {"MK3": "MK3", "ל-38": "ל-38"}
-ph = []
-for p, a in zip(P, A):
-    o = []; prev = -1
-    for t, x in zip(p, a):
-        w, s, e = t[0], t[1], t[2]
-        if abs(x[1] - s) <= .5 and abs(x[2] - e) <= 1 and x[1] >= prev - .05: s, e = x[1], x[2]
-        w = w.strip(); prev = e
-        if w == "זה?" and s < 40: w = "זה"   # "צריך את זה" is a statement
-        o.append([FIX.get(w, w), s, e])
-    ph.append(o)
-# keep global word order: if an aligned word starts before the previous one ended, use the transcription timing
-flat = [(t, o) for m, pm in zip(ph, P) for t, o in zip(m, pm)]
-for i in range(1, len(flat)):
-    t, o = flat[i]; pt = flat[i - 1][0]
-    if t[1] < pt[2] - .02:
-        t[1], t[2] = max(o[1], pt[2]), max(o[2], pt[2] + .15)
-for m in ph:
-    for k, t in enumerate(m):
-        if t[2] <= t[1]: t[2] = t[1] + .2
-        if k + 1 < len(m) and t[2] > m[k + 1][1]: t[2] = m[k + 1][1]
-mg = []
-for a, b in sp:
-    if mg and a - mg[-1][1] < .35: mg[-1][1] = b
-    else: mg.append([a, b])
-def in_sp(t):
-    for x, y in mg:
-        if x - .05 <= t <= y + .05: return (x, y)
-# merge single-word phrases with the next close one
-merged = []; i = 0
-while i < len(ph):
-    m = ph[i]
-    if len(m) == 1 and i + 1 < len(ph) and ph[i + 1][0][1] - m[0][2] < .7: merged.append(m + ph[i + 1]); i += 2
-    else: merged.append(m); i += 1
-def chunks(m):
-    n = len(m); g = math.ceil(n / 3); base, ex = divmod(n, g); out = []; i = 0
-    for k in range(g):
-        sz = base + (1 if k < ex else 0); out.append(m[i:i + sz]); i += sz
-    return out
-def ts(t): t = max(t, 0); return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
-import numpy as np
-DB = np.load(W + "db.npy")
-def voiced(a, b, thr=-41, min_sil=.2):
-    """split [a,b] into parts with sound; drop silent runs >= min_sil"""
-    i0, i1 = int(a * 100), int(b * 100)
-    if i1 <= i0: return []
-    v = np.convolve(DB[i0:i1] > thr, np.ones(5) / 5, "same") > 0
-    out = []; k = 0; n = len(v)
-    while k < n:
-        if v[k]:
+DB = np.load(W + "db.npy")            # 10ms RMS dB of the voice track
+THR, GAP_MERGE, PAUSE = -40, .12, .25
+GREEN, WHITE = "&H5AFF3C&", "&HFFFFFF&"
+
+# voiced islands (gaps < GAP_MERGE merged)
+v = DB > THR; isl = []; k = 0
+while k < len(v):
+    if v[k]:
+        j = k
+        while j < len(v) and v[j]: j += 1
+        isl.append([k / 100, j / 100]); k = j
+    else: k += 1
+mi = []
+for a, b in isl:
+    if mi and a - mi[-1][1] < GAP_MERGE: mi[-1][1] = b
+    else: mi.append([a, b])
+isl = [x for x in mi if x[1] - x[0] >= .05]
+
+def runs_of(a, b, thr, merge):
+    i0, i1 = int(a * 100), int(b * 100); vv = DB[i0:i1] > thr; out = []; k = 0
+    while k < len(vv):
+        if vv[k]:
             j = k
-            while j < n and v[j]: j += 1
-            out.append([i0 + k, i0 + j]); k = j
+            while j < len(vv) and vv[j]: j += 1
+            out.append([(i0 + k) / 100, (i0 + j) / 100]); k = j
         else: k += 1
-    merged = []
+    m = []
     for x, y in out:
-        if merged and (x - merged[-1][1]) / 100 < min_sil: merged[-1][1] = y
-        else: merged.append([x, y])
-    res = [((x if x != i0 else i0) / 100, min(b, y / 100 + .04)) for x, y in merged]
-    if res: res[0] = (a if res[0][0] - a < min_sil else res[0][0], res[0][1])
-    if res: res[-1] = (res[-1][0], b if b - res[-1][1] < min_sil else res[-1][1])
-    return [(x, y) for x, y in res if y - x >= .06]
+        if m and x - m[-1][1] < merge: m[-1][1] = y
+        else: m.append([x, y])
+    return [x for x in m if x[1] - x[0] >= .04]
+def trim(a, b, w):
+    """keep only the part of the word that has sound"""
+    if any(c.isdigit() for c in w):                 # numbers are said slowly: trim edges only
+        r = runs_of(a, b, -40, .6)
+        return (r[0][0], r[-1][1]) if r else None
+    r = runs_of(a, b, -36, .12)
+    return tuple(r[0]) if r else None
+
+words = []
+for p, al in zip(P, A):
+    for k, (t, x) in enumerate(zip(p, al)):
+        w = t[0].strip()
+        if w == "זה?" and t[1] < 40: w = "זה"          # "צריך את זה" is not a question
+        s, e = (x[1], x[2]) if abs(x[1] - t[1]) <= .5 and abs(x[2] - t[2]) <= 1 else (t[1], t[2])
+        words.append([w, s, e, k == len(p) - 1])
+# monotonic order
+for i in range(1, len(words)):
+    if words[i][1] < words[i - 1][2] - .02:
+        words[i][1] = max(words[i][1], words[i - 1][2])
+        if words[i][2] <= words[i][1]: words[i][2] = words[i][1] + .15
+# trim to voiced audio
+for i, wd in enumerate(words):
+    r = trim(wd[1], wd[2], wd[0])
+    if r: wd[1], wd[2] = r
+for i in range(1, len(words)):
+    if words[i][1] < words[i - 1][2]: words[i - 1][2] = words[i][1]
+
+# runs of continuous speech (break at pause or sentence end), then balanced chunks of <=3
+runs, cur = [], []
+for i, wd in enumerate(words):
+    if cur and (wd[1] - cur[-1][2] > PAUSE or cur[-1][3]): runs.append(cur); cur = []
+    cur.append(wd)
+if cur: runs.append(cur)
+lines = []
+for r in runs:
+    n = len(r); g = math.ceil(n / 3); base, ex = divmod(n, g); i = 0
+    for k in range(g):
+        sz = base + (1 if k < ex else 0); lines.append(r[i:i + sz]); i += sz
+
+def ts(t): t = max(t, 0); return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 ev = []
-lines = [l for m in merged for l in chunks(m)]
-GAP = .22
 for li, line in enumerate(lines):
-    for k, (w, a, b) in enumerate(line):
-        iv = in_sp(a) or in_sp(b)
-        end = b + .04
-        if iv: end = min(end, iv[1] + .04)
-        nxt = line[k + 1][1] if k + 1 < len(line) else (lines[li + 1][0][1] if li + 1 < len(lines) else 1e9)
-        if nxt - b < GAP: end = nxt          # continuous speech: hold until next word
-        end = min(end, nxt)
-        if end - a < .03: continue
-        for (ca, cb) in voiced(a, end):
-            txt = " ".join(f"{{\\c{GOLD if j == k else WHITE}}}{x[0]}" for j, x in enumerate(line[:k + 1]))
-            ev.append((ca, cb, "\u200f" + txt))
+    nxt = lines[li + 1][0][1] if li + 1 < len(lines) else 1e9
+    for k, (w, s, e, _) in enumerate(line):
+        st = s
+        en = line[k + 1][1] if k + 1 < len(line) else min(e + .06, nxt)
+        if en - st < .03: continue
+        txt = " ".join(f"{{\\c{GREEN if j == k else WHITE}}}{x[0]}" for j, x in enumerate(line))
+        ev.append((st, en, "‏" + txt))
+ev.sort()
+for i in range(len(ev) - 1):
+    if ev[i][1] > ev[i + 1][0]: ev[i] = (ev[i][0], ev[i + 1][0], ev[i][2])
 hdr = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -95,12 +100,8 @@ Style: Main,Heebo Black,96,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,1
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
-ev.sort()
-for i in range(len(ev) - 1):
-    if ev[i][1] > ev[i + 1][0]: ev[i] = (ev[i][0], ev[i + 1][0], ev[i][2])
-ev = [e for e in ev if e[1] - e[0] >= .03]
 with open(sys.argv[1], "w", encoding="utf-8") as f:
     f.write(hdr)
     for s, e, t in ev: f.write(f"Dialogue: 0,{ts(s)},{ts(e)},Main,,0,0,0,,{t}\n")
 print(len(lines), "lines", len(ev), "events")
-for l in lines: print(round(l[0][1], 2), " ".join(x[0] for x in l))
+for l in lines: print(f"{l[0][1]:6.2f}-{l[-1][2]:6.2f}", " ".join(x[0] for x in l))

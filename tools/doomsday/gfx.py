@@ -226,7 +226,7 @@ ITEMS = [
     (H_PAN, CX, CY, 34.06, 36.48), (W_PAN, CX, CY, 36.48, 40.10),
     (MINI, CX, CY, 61.05, 66.40),
 ]
-LOCKS = [(BOX, 10.10, 11.90, None), (MINIF, 61.15, 63.40, None)]
+LOCKS = []   # no HUD frame on the set
 
 def render(t):
     cv = Image.new("RGBA", (W, H), (0, 0, 0, 0)); any_ = False
