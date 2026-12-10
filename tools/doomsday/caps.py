@@ -1,7 +1,9 @@
-"""Karaoke captions v3: fixed lines of 1-3 words that break at every pause (never repeat a word),
+"""Usage: WORK=<dir> python3 caps.py out.ass   (per-video fixes: search "manual fix" / "פוזה")
+Karaoke captions v3: fixed lines of 1-3 words that break at every pause (never repeat a word),
 word times = forced alignment trimmed to real voiced audio, active word in Doom green."""
 import json, math, sys, numpy as np
-W = "/tmp/claude-0/s/198982056563/scratchpad/work/"
+import os
+W = os.environ.get("WORK", "work").rstrip("/") + "/"   # folder with phrases.json, aligned.json, db.npy
 P = json.load(open(W + "phrases.json")); A = json.load(open(W + "aligned.json"))
 DB = np.load(W + "db.npy")            # 10ms RMS dB of the voice track
 THR, GAP_MERGE, PAUSE = -40, .12, .25

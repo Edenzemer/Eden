@@ -1,6 +1,6 @@
 """Avengers: Doomsday style overlays (grungy silver metal, etched runes, green glow/lightning).
 Usage: gfx.py preview T1 T2 ... -> png stills ; gfx.py render -> raw RGBA frames to stdout (30fps)."""
-import sys, math, random, numpy as np
+import os, sys, math, random, numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageChops
 
 W, H, FPS, DUR = 1080, 1920, 30, 90.95
@@ -243,7 +243,7 @@ def render(t):
 if __name__ == "__main__":
     if sys.argv[1] == "preview":
         for ts in sys.argv[2:]:
-            im = render(float(ts)) or Image.new("RGBA", (W, H)); im.save(f"/tmp/claude-0/s/198982056563/scratchpad/work/ov_{ts}.png")
+            im = render(float(ts)) or Image.new("RGBA", (W, H)); im.save(os.path.join(os.environ.get("WORK", "work"), f"ov_{ts}.png"))
     else:
         blank = bytes(W * H * 4); n = int(round(DUR * FPS)); out = sys.stdout.buffer
         for i in range(n):
