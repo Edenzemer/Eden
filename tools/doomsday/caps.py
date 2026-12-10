@@ -47,6 +47,7 @@ for p, al in zip(P, A):
     for k, (t, x) in enumerate(zip(p, al)):
         w = t[0].strip()
         if w == "זה?" and t[1] < 40: w = "זה"          # "צריך את זה" is not a question
+        if w == "זו" and 51 < t[1] < 53: w = "פוזה"     # "וגם פה פוזה אחרת עם הידיים"
         words.append({"w": w, "ws": t[1], "we": t[2], "as": x[1], "ae": x[2], "end": k == len(p) - 1})
 
 # 1) speech islands from the audio itself: voiced runs, joined across short gaps (< .16s = inside a phrase)
@@ -150,7 +151,7 @@ for k in range(len(out) - 1):
 words = out
 
 def hasnum(w): return any(c.isdigit() for c in w)
-NAMES = {("איירון", "מן"), ("מן", "MK3"), ("דוקטור", "דום"), ("דוקטור", "דום?"), ("הלורד", "דום")}
+NAMES = {("איירון", "מן"), ("מן", "MK3"), ("דוקטור", "דום"), ("דוקטור", "דום?"), ("הלורד", "דום"), ("פוזה", "אחרת")}
 def glue(a, b):   # words that must stay on the same line
     if (a[0], b[0]) in NAMES: return True
     return hasnum(a[0]) and not a[3] and a[0] != "MK3" and not hasnum(b[0])
