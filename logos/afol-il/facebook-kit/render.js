@@ -7,7 +7,7 @@ const MAP = {
   '209f36994897e32cca72efa290cead1b': 'a-lockup-color.svg', 'd9b6566520f77f2175375a922fdbe564': 'a-lockup-dark.svg',
   '21124d619708bd0dbd0ca1f7efcf00b4': 'a-symbol-color.svg', '77fc262ca8b1f45d4e930683e152b7ff': 'b-lockup-color.svg',
   '25dbabaca63d25d4b6f16ad72530e93d': 'b-symbol-color.svg', '2407f4b3e7d93543c8e7201f84777f71': 'c-lockup-color.svg',
-  'fb64c531a16e3283be69e2b859f72194': 'c-lockup-dark.svg', '845cb9eaf7a45448fdb674845bb14486': 'c-symbol-color.svg',
+  'fb64c531a16e3283be69e2b859f72194': 'c-lockup-dark.svg', '845cb9eaf7a45448fdb674845bb14486': 'c-symbol-color.svg', 'cccc0000000000000000000000000001': 'c-stacked-color.svg',
 };
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });

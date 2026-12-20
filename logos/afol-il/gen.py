@@ -151,6 +151,21 @@ def concept_c(color, dark=False):
     return sym, lock
 
 
+def concept_c_stacked(color):
+    # C stacked: the big stacked A on top, the full name under it
+    fills = [Y, R, B, G] if color else [INK] * 4
+    wf = [R, Y, B, G, INK, IL, IL] if color else [INK] * 7
+    c, pad = 20, 10
+    ww = word_width(TEXT, c)
+    u, rh, gap = 30, 50, 7.5
+    sx = pad + (ww - 10 * u) / 2
+    y0 = pad + rh * 0.3
+    parts = stack_a(sx, y0, u, rh, gap, fills)
+    wy = y0 + 4 * rh + 3 * gap + 40 + c * 0.28
+    parts += wordmark(TEXT, pad, wy, c, wf)
+    return svg(ww + 2 * pad, wy + 5 * c, parts)
+
+
 for key, fn in (("a", concept_a), ("b", concept_b), ("c", concept_c)):
     for color in (False, True):
         sym, lock = fn(color)
@@ -159,4 +174,6 @@ for key, fn in (("a", concept_a), ("b", concept_b), ("c", concept_c)):
         save(f"{key}-lockup{sfx}.svg", lock)
 for key, fn in (("a", concept_a), ("c", concept_c)):
     save(f"{key}-lockup-dark.svg", fn(True, dark=True)[1])
+save("c-stacked.svg", concept_c_stacked(False))
+save("c-stacked-color.svg", concept_c_stacked(True))
 print("ok")

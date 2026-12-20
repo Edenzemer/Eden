@@ -10,9 +10,9 @@ IMG = {
     "B": dict(cover="bc88a3a83c17d7e4a0642509cf7bede8", event="99346fd6a171c076fe20363fd58d356b", post="49cffdb63c51c8186d55076faa01942f",
               profile="d8eca051a0fdb52588a8c7f16fd78b75", tip="c5f9da5497c04fcafe5f2b3e139e1053", weekend="c1221432f4b8d9be0a6b3dadb35998b3",
               logo=("995bcee6103cda13f9ba0617321f6eeb", 1063 / 663)),
-    "C": dict(cover="9812549b463e12b5a6ea339a2526595c", event="f903671eab8f4aa8906922241fdb9938", post="8b06564fbee88a6d117f232b187b9780",
-              profile="780d1810af45ee303715af2432a29b6b", tip="e3f4d7c6d195b081e8512e8987017eba", weekend="692a4b9e2090522adce0564f4088e691",
-              logo=("3ed01790f245059a230a13a99cd5393b", 1221 / 469)),
+    "C": dict(cover="8c6a696200903c7f2ca0b943411d42b5", event="f903671eab8f4aa8906922241fdb9938", post="8b06564fbee88a6d117f232b187b9780",
+              profile="0d389f2c372c665be8c9f519b27e64f3", tip="e3f4d7c6d195b081e8512e8987017eba", weekend="692a4b9e2090522adce0564f4088e691",
+              logo=("97dfedc6ca705fc81f3fa250197539dd", 808 / 709)),
 }
 LOCK = {"A": ("a8efa7a7a25c68e3239839b74c353746", 784 / 256), "B": ("61ba85b36bf906054fa0de1f81a6a40c", 381.6 / 256),
         "C": ("f5a9dac2418be056630f2b463ea40441", 698.8 / 256), "A-dark": ("308ae9acfdc006c178369162183ba7e6", 784 / 256)}
@@ -54,7 +54,7 @@ def one(sid, k, title, stage, cls="light"):
     slides.append((sid, sec(sid, cls, f'<div class="head"><p class="eyebrow">לוגו {NUM[k]} · {NAME[k]}</p><h2>{title}</h2></div>\n<div class="stage">{stage}</div>')))
 
 
-COVER_H = {"A": 200, "B": 250, "C": 200}
+COVER_H = {"A": 200, "B": 250, "C": 280}
 
 
 def logo_img(k, h):
@@ -69,7 +69,7 @@ slides.append(("cover", sec("cover", "light opener", f"""<div class="top"><p cla
 <div class="row">{cells}</div>
 <div class="bar" aria-hidden="true"><i style="background:#E3342F"></i><i style="background:#FFC72C"></i><i style="background:#1E63C6"></i><i style="background:#2BA84A"></i></div>""")))
 
-LOGO_W = {"A": 960, "B": 640, "C": 960}
+LOGO_W = {"A": 960, "B": 640, "C": 600}
 for k in "ABC":
     im, l = IMG[k], k.lower()
     i, r = im["logo"]
@@ -78,7 +78,7 @@ for k in "ABC":
     one(f"{l}-profile", k, "תמונת פרופיל", f'<img class="round" src="{B(im["profile"])}" alt="תמונת פרופיל, כיוון {k}: הלוגו, הסלוגן ואייקונים של אינסטגרם, טיקטוק, יוטיוב ופייסבוק">')
     one(f"{l}-cover", k, "קאבר לקבוצת הפייסבוק", f'<img class="wide" src="{B(im["cover"])}" alt="קאבר לקבוצת הפייסבוק, כיוון {k}">')
 
-SUM_H = {"A": 178, "B": 228, "C": 178}
+SUM_H = {"A": 178, "B": 228, "C": 248}
 cards = ""
 for k in "ABC":
     dots = "".join(f'<i style="background:{c}" title="{n}"></i>' for c, n in DIR[k]["sw"])

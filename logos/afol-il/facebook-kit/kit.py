@@ -10,6 +10,7 @@ AS = {
     "b_sym": ("/_blob/25dbabaca63d25d4b6f16ad72530e93d", 1),
     "c_lock": ("/_blob/2407f4b3e7d93543c8e7201f84777f71", 698.8 / 256),
     "c_lock_dark": ("/_blob/fb64c531a16e3283be69e2b859f72194", 698.8 / 256),
+    "c_stack": ("/_blob/cccc0000000000000000000000000001", 516 / 393.1),
     "c_sym": ("/_blob/845cb9eaf7a45448fdb674845bb14486", 1),
 }
 BR = {  # face, stud highlight, stud ring
@@ -25,7 +26,7 @@ STYLE = {
               card="#FFFFFF", lock="b_lock", sym="b_sym", sym_bg="#FFC72C", accent="#E3342F",
               bricks="BGWBGWB"),
     "C": dict(name="ה־A המוערמת", ground="#FAFAF7", stud=("#FFFFFF", "#E4E2DA"), ink="#1D1D1B", soft="#55534E",
-              card="#FFFFFF", lock="c_lock", sym="c_sym", sym_bg="#FFFFFF", accent="#E3342F",
+              card="#FFFFFF", lock="c_stack", sym="c_sym", sym_bg="#FFFFFF", accent="#E3342F",
               bricks="RYBGRYB"),
 }
 
@@ -56,7 +57,7 @@ def img(key, h, extra=""):
     return f'<img src="{url}" alt="AFOL-IL" style="display: block; height: {h}px; width: {h * ratio:.0f}px{extra}">'
 
 
-GAPB = {"a_lock": 49, "a_lock_dark": 49, "b_lock": 62, "c_lock": 69, "c_lock_dark": 69}  # empty space under the art inside each lockup file
+GAPB = {"a_lock": 49, "a_lock_dark": 49, "b_lock": 62, "c_lock": 69, "c_lock_dark": 69, "c_stack": 0}  # empty space under the art inside each lockup file
 SLOGAN = "The Israeli Adult Fans of LEGO"
 
 
@@ -119,7 +120,7 @@ def cover(k, st):
     W, H, s = 1640, 856, 56
     spots = [(-.03, .06, 4, 2, -14), (.9, -.06, 2, 4, 18), (.93, .62, 4, 2, -22), (.02, .8, 3, 2, 12),
              (.17, .42, 2, 2, -8), (.79, .3, 2, 2, 10), (.33, -.05, 2, 1, 6)]
-    lock_h = {"A": 250, "B": 400, "C": 280}[k]
+    lock_h = {"A": 250, "B": 400, "C": 470}[k]
     card = ""
     body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
 {bricks(st, W, H, s, spots)}
@@ -147,7 +148,7 @@ def profile(k, st):
     W = H = 1080
     s = 54
     spots = [(-.04, .04, 4, 2, -14), (.86, -.04, 2, 4, 18), (.88, .76, 4, 2, -24), (.03, .86, 3, 2, 12)]
-    lock_h = {"A": 200, "B": 360, "C": 220}[k]
+    lock_h = {"A": 200, "B": 360, "C": 430}[k]
     bg = {"A": "#FFFFFF", "B": "#FFC72C", "C": "#123F8C"}[k]
     body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}">
 {bricks(st, W, H, s, spots)}
