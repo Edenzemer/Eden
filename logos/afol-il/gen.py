@@ -64,9 +64,11 @@ def save(name, s):
 TEXT = "AFOL-IL"
 
 
-def concept_a(color):
+def concept_a(color, dark=False):
     # A — Brick type: the wordmark itself is built from bricks
     fills = [R, Y, B, G, INK, IL, IL] if color else [INK] * 7
+    if dark:
+        fills = [R, Y, "#3B82F0", G, "#FFFFFF", "#FFFFFF", "#FFFFFF"]
     c = 30
     ww = word_width(TEXT, c)
     pad = 20
@@ -103,10 +105,10 @@ def concept_b(color):
     parts = brick(12, y, bw, bh, 4, body)
     parts += wordmark(TEXT, 12 + 30, y + 26, c, [knock] * 7, studs=False)
     lock = svg(W, 256, parts)
-    cs = 13
-    iw = word_width("IL", cs)
-    parts_s = brick(24, 96, 208, 112, 4, body)
-    parts_s += wordmark("IL", 128 - iw / 2, 96 + (112 - 5 * cs) / 2, cs, [knock] * 2, studs=False)
+    # icon: a square 2x2 brick with a brick-built A cut out of it
+    cs = 25
+    parts_s = brick(38, 58, 180, 172, 2, body, sw=58, sh=26)
+    parts_s += letter("A", 128 - 2 * cs, 58 + (172 - 5 * cs) / 2, cs, knock, studs=False)
     sym = svg(256, 256, parts_s)
     return sym, lock
 
@@ -126,7 +128,7 @@ def stack_a(x0, y0, u, rh, gap, fills):
     return out
 
 
-def concept_c(color):
+def concept_c(color, dark=False):
     # C — Stacked A: four rows of bricks stack into an A
     fills = [Y, R, B, G] if color else [INK] * 4
     u, rh, gap = 24, 40, 6
@@ -139,6 +141,8 @@ def concept_c(color):
     c = 20
     wx = 10 + 10 * su + 34
     wf = [INK] * 5 + [IL, IL] if color else [INK] * 7
+    if dark:
+        wf = ["#FFFFFF"] * 5 + [Y, Y]
     parts += wordmark(TEXT, wx, (256 - 5 * c) / 2 + c * 0.14, c, wf)
     lock = svg(wx + word_width(TEXT, c) + 10, 256, parts)
     return sym, lock
@@ -150,4 +154,6 @@ for key, fn in (("a", concept_a), ("b", concept_b), ("c", concept_c)):
         sfx = "-color" if color else ""
         save(f"{key}-symbol{sfx}.svg", sym)
         save(f"{key}-lockup{sfx}.svg", lock)
+for key, fn in (("a", concept_a), ("c", concept_c)):
+    save(f"{key}-lockup-dark.svg", fn(True, dark=True)[1])
 print("ok")

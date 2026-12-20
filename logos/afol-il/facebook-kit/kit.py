@@ -1,0 +1,180 @@
+"""Write the Facebook graphics-kit artboards (.dc.html) for styles A, B, C."""
+import json, os
+P = os.path.join(os.path.dirname(os.path.abspath(__file__)), "project")
+
+AS = {
+    "a_lock": ("/_blob/209f36994897e32cca72efa290cead1b", 784 / 256),
+    "a_lock_dark": ("/_blob/d9b6566520f77f2175375a922fdbe564", 784 / 256),
+    "a_sym": ("/_blob/21124d619708bd0dbd0ca1f7efcf00b4", 1),
+    "b_lock": ("/_blob/77fc262ca8b1f45d4e930683e152b7ff", 381.6 / 256),
+    "b_sym": ("/_blob/c257bc3e601f5cc92e575b413ef16ac6", 1),
+    "c_lock": ("/_blob/2407f4b3e7d93543c8e7201f84777f71", 698.8 / 256),
+    "c_lock_dark": ("/_blob/fb64c531a16e3283be69e2b859f72194", 698.8 / 256),
+    "c_sym": ("/_blob/845cb9eaf7a45448fdb674845bb14486", 1),
+}
+BR = {  # face, stud highlight, stud ring
+    "R": ("#E3342F", "#F2625D", "#9C1B17"), "Y": ("#FFC72C", "#FFD95E", "#B88A00"),
+    "B": ("#1E63C6", "#4C86DA", "#0F3A78"), "G": ("#2BA84A", "#3CC160", "#155F29"),
+    "W": ("#F1F3F5", "#FFFFFF", "#B9C2CC"),
+}
+STYLE = {
+    "A": dict(name="אותיות מלבנים", ground="#FAFAF7", stud=("#FFFFFF", "#E4E2DA"), ink="#1D1D1B", soft="#55534E",
+              card="#FFFFFF", lock="a_lock", sym="a_sym", sym_bg="#FFFFFF", accent="#E3342F",
+              bricks="RYBGRYB"),
+    "B": dict(name="לבנה אחת", ground="#FFC72C", stud=("#FFD95E", "#D9A400"), ink="#1D1D1B", soft="#3A3420",
+              card="#FFFFFF", lock="b_lock", sym="b_sym", sym_bg="#FFC72C", accent="#E3342F",
+              bricks="BGWBGWB"),
+    "C": dict(name="ה־A המוערמת", ground="#123F8C", stud=("#1C4FA6", "#0C2F6C"), ink="#FFFFFF", soft="#C9D8F2",
+              card="#0E3373", lock="c_lock_dark", sym="c_sym", sym_bg="#123F8C", accent="#FFC72C",
+              bricks="YRGYRGW"),
+}
+
+
+def plate(st, s):
+    hi, ring = st["stud"]
+    r = s * 0.25
+    return (f"background: radial-gradient(circle at 50% 44%, {hi} 0 {r:.0f}px, {ring} {r:.0f}px {r + 3:.0f}px, transparent {r + 4:.0f}px) "
+            f"0 0 / {s}px {s}px, {st['ground']}")
+
+
+def brick(color, x, y, nw, nh, rot, s):
+    face, hi, ring = BR[color]
+    r = s * 0.28
+    return (f'<div aria-hidden="true" style="position: absolute; left: {x}px; top: {y}px; width: {nw * s}px; height: {nh * s}px; '
+            f'border-radius: {s * 0.18:.0f}px; transform: rotate({rot}deg); background: radial-gradient(circle at 50% 44%, {hi} 0 {r:.0f}px, '
+            f'{ring} {r:.0f}px {r + 3:.0f}px, transparent {r + 4:.0f}px) 0 0 / {s}px {s}px, {face}; box-shadow: 0 {s * 0.18:.0f}px 0 rgba(0,0,0,.2)"></div>')
+
+
+def bricks(st, W, H, s, spots):
+    cols = st["bricks"]
+    return "\n".join(brick(cols[i % len(cols)], int(fx * W), int(fy * H), nw, nh, rot, s)
+                     for i, (fx, fy, nw, nh, rot) in enumerate(spots))
+
+
+def img(key, h, extra=""):
+    url, ratio = AS[key]
+    return f'<img src="{url}" alt="AFOL-IL" style="display: block; height: {h}px; width: {h * ratio:.0f}px{extra}">'
+
+
+ICONS = """<div style="display: flex; gap: {g}px; align-items: center">
+<span class="ico" role="img" aria-label="Facebook"><svg width="{i}" height="{i}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.3 20v-6.4h2.2l.35-2.6H13.3V9.4c0-.75.22-1.27 1.3-1.27h1.38V5.8a18 18 0 0 0-2-.1c-2 0-3.35 1.2-3.35 3.45V11H8.4v2.6h2.23V20z" fill="#fff"/></svg></span>
+<span class="ico" role="img" aria-label="Instagram"><svg width="{i}" height="{i}" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#E1306C" stroke="none"/></svg></span>
+<span class="ico" role="img" aria-label="YouTube"><svg width="{i}" height="{i}" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000"/><path d="M10 9 L15.5 12 L10 15 Z" fill="#fff"/></svg></span>
+</div>"""
+
+
+def page(title, W, H, body, lang="he"):
+    return f"""<!doctype html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<title>{title}</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Rubik:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+body{{margin:0}}
+.ico{{display:flex;align-items:center;justify-content:center;border-radius:50%;background:#fff;box-shadow:0 4px 0 rgba(0,0,0,.18)}}
+</style>
+</helmet>
+{body}
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{{"$preview":{{"width":{W},"height":{H}}}}}'>
+class Component extends DCLogic {{
+  renderVals() {{
+    return {{}};
+  }}
+}}
+</script>
+</body>
+</html>
+"""
+
+
+def cover(k, st):
+    W, H, s = 1640, 856, 56
+    spots = [(-.03, .06, 4, 2, -14), (.9, -.06, 2, 4, 18), (.93, .62, 4, 2, -22), (.02, .8, 3, 2, 12),
+             (.17, .42, 2, 2, -8), (.79, .3, 2, 2, 10), (.33, -.05, 2, 1, 6)]
+    lock_h = {"A": 250, "B": 400, "C": 280}[k]
+    card = "" if k != "A" else "background: #FFFFFF; border-radius: 48px; padding: 48px 64px; box-shadow: 0 14px 0 rgba(0,0,0,.12);"
+    body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
+{bricks(st, W, H, s, spots)}
+<div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px">
+<div style="{card}">{img(st['lock'], lock_h)}</div>
+<div dir="rtl" style="padding: 12px 34px; border-radius: 999px; background: {'#1D1D1B' if k != 'C' else '#FFC72C'}; color: {'#FFFFFF' if k != 'C' else '#1D1D1B'}; font: 600 38px/1.2 Fredoka, Rubik, sans-serif">קהילת מעריצי הלגו הבוגרים של ישראל</div>
+</div>
+<div style="position: absolute; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center">{ICONS.format(g=22, i=40).replace('class="ico"', 'class="ico" style="width: 64px; height: 64px"')}</div>
+</div>"""
+    return page(f"AFOL-IL – קאבר לקבוצת פייסבוק ({k})", W, H, body), (W, H)
+
+
+def profile(k, st):
+    W = H = 1080
+    s = 54
+    spots = [(-.04, .04, 4, 2, -14), (.86, -.04, 2, 4, 18), (.88, .72, 4, 2, -24), (.03, .86, 3, 2, 12)]
+    # symbol sits in a circle so it survives the round crop
+    body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}">
+{bricks(st, W, H, s, spots)}
+<div style="position: absolute; left: 190px; top: 190px; width: 700px; height: 700px; border-radius: 50%; background: {st['sym_bg'] if k != 'A' else '#FFFFFF'}; box-shadow: 0 16px 0 rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center">
+{img(st['sym'], 470)}
+</div>
+</div>"""
+    return page(f"AFOL-IL – תמונת פרופיל ({k})", W, H, body, lang="en"), (W, H)
+
+
+def post(k, st):
+    W, H, s = 1080, 1350, 54
+    spots = [(-.05, -.02, 4, 2, -12), (.86, .02, 2, 3, 16), (.9, .9, 3, 2, -18), (-.04, .92, 3, 2, 14)]
+    lock_h = {"A": 150, "B": 240, "C": 170}[k]
+    row = lambda label, val: (f'<div style="display: flex; gap: 18px; align-items: baseline; padding: 26px 0; border-top: 2px solid {"#EEEDE8" if k != "C" else "#24508F"}">'
+                              f'<span style="flex: 0 0 200px; font: 600 36px/1.3 Fredoka, Rubik, sans-serif; color: {st["accent"] if k != "B" else "#C0221D"}">{label}</span>'
+                              f'<span style="font: 500 40px/1.3 Rubik, sans-serif; color: {st["ink"]}">{val}</span></div>')
+    body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
+{bricks(st, W, H, s, spots)}
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 130px 90px 80px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 40px">
+{img(st['lock'], lock_h)}
+<div style="align-self: stretch; border-radius: 44px; padding: 64px 64px 44px; background: {st['card']}; box-shadow: 0 14px 0 rgba(0,0,0,.14)">
+<h1 style="margin: 0 0 36px; font: 700 92px/1.05 Fredoka, Rubik, sans-serif; color: {st['ink']}">מפגש הקהילה הבא</h1>
+{row('תאריך', '[יום ותאריך]')}
+{row('שעה', '[שעה]')}
+{row('מקום', '[כתובת]')}
+{row('מביאים', '[MOC או סט לבנייה]')}
+</div>
+<div style="font: 600 32px/1.2 Fredoka, sans-serif; color: {st['ink'] if k != 'A' else '#55534E'}" dir="ltr">Adult Fans of LEGO · Israel</div>
+</div>
+</div>"""
+    return page(f"AFOL-IL – פוסט הודעה ({k})", W, H, body), (W, H)
+
+
+def event(k, st):
+    W, H, s = 1920, 1005, 60
+    spots = [(-.03, .05, 4, 2, -14), (.9, -.06, 2, 4, 18), (.92, .7, 4, 2, -20), (.36, .86, 3, 2, 10), (.04, .78, 2, 2, -8)]
+    lock_h = {"A": 220, "B": 380, "C": 240}[k]
+    card_lock = "background: #FFFFFF; border-radius: 44px; padding: 44px 56px; box-shadow: 0 14px 0 rgba(0,0,0,.12);" if k == "A" else ""
+    body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
+{bricks(st, W, H, s, spots)}
+<div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 90px; padding: 0 140px">
+<div style="flex: 0 1 820px; border-radius: 48px; padding: 60px 64px; background: {st['card']}; box-shadow: 0 14px 0 rgba(0,0,0,.14)">
+<div style="font: 600 34px/1.2 Fredoka, Rubik, sans-serif; color: {st['accent'] if k != 'B' else '#C0221D'}">אירוע קהילה</div>
+<h1 style="margin: 12px 0 22px; font: 700 96px/1.02 Fredoka, Rubik, sans-serif; color: {st['ink']}">[שם האירוע]</h1>
+<div style="font: 500 40px/1.35 Rubik, sans-serif; color: {st['soft'] if k != 'B' else '#3A3420'}">[תאריך] · [מקום]</div>
+</div>
+<div style="{card_lock}">{img(st['lock'], lock_h)}</div>
+</div>
+</div>"""
+    return page(f"AFOL-IL – קאבר לאירוע ({k})", W, H, body), (W, H)
+
+
+boards = {}
+for k, st in STYLE.items():
+    for kind, fn, label in (("Cover", cover, "קאבר לקבוצה 1640×856"), ("Profile", profile, "תמונת פרופיל 1080×1080"),
+                            ("Post", post, "פוסט הודעה 1080×1350"), ("Event", event, "קאבר לאירוע 1920×1005")):
+        html, (w, h) = fn(k, st)
+        name = f"{k}-{kind}.dc.html"
+        open(os.path.join(P, name), "w").write(html)
+        boards[name] = dict(w=w, h=h, title=f"{k} · {st['name']} – {label}")
+json.dump(boards, open(os.path.join(P, "..", "kit-boards.json"), "w"), ensure_ascii=False)
+print(len(boards), "boards")
