@@ -7,7 +7,7 @@ AS = {
     "a_lock_dark": ("/_blob/d9b6566520f77f2175375a922fdbe564", 784 / 256),
     "a_sym": ("/_blob/21124d619708bd0dbd0ca1f7efcf00b4", 1),
     "b_lock": ("/_blob/77fc262ca8b1f45d4e930683e152b7ff", 381.6 / 256),
-    "b_sym": ("/_blob/c257bc3e601f5cc92e575b413ef16ac6", 1),
+    "b_sym": ("/_blob/25dbabaca63d25d4b6f16ad72530e93d", 1),
     "c_lock": ("/_blob/2407f4b3e7d93543c8e7201f84777f71", 698.8 / 256),
     "c_lock_dark": ("/_blob/fb64c531a16e3283be69e2b859f72194", 698.8 / 256),
     "c_sym": ("/_blob/845cb9eaf7a45448fdb674845bb14486", 1),
@@ -119,7 +119,7 @@ def profile(k, st):
     body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}">
 {bricks(st, W, H, s, spots)}
 <div style="position: absolute; left: 190px; top: 190px; width: 700px; height: 700px; border-radius: 50%; background: {st['sym_bg'] if k != 'A' else '#FFFFFF'}; box-shadow: 0 16px 0 rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center">
-{img(st['sym'], 470)}
+{img('b_lock', 380) if k == 'B' else img(st['sym'], 470)}
 </div>
 </div>"""
     return page(f"AFOL-IL – תמונת פרופיל ({k})", W, H, body, lang="en"), (W, H)

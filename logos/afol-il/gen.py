@@ -105,10 +105,13 @@ def concept_b(color):
     parts = brick(12, y, bw, bh, 4, body)
     parts += wordmark(TEXT, 12 + 30, y + 26, c, [knock] * 7, studs=False)
     lock = svg(W, 256, parts)
-    # icon: a square 2x2 brick with a brick-built A cut out of it
-    cs = 25
-    parts_s = brick(38, 58, 180, 172, 2, body, sw=58, sh=26)
-    parts_s += letter("A", 128 - 2 * cs, 58 + (172 - 5 * cs) / 2, cs, knock, studs=False)
+    # icon: the same brick with the full name, fitted to a square canvas
+    cs = 8
+    iw = word_width(TEXT, cs)
+    bw2, bh2 = iw + 2 * 16, 5 * cs + 2 * 20
+    x2, y2 = (256 - bw2) / 2, (256 - bh2) / 2 + 8
+    parts_s = brick(x2, y2, bw2, bh2, 4, body)
+    parts_s += wordmark(TEXT, x2 + 16, y2 + 20, cs, [knock] * 7, studs=False)
     sym = svg(256, 256, parts_s)
     return sym, lock
 
