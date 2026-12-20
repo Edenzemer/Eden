@@ -4,14 +4,14 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "project")
 os.makedirs(os.path.join(R, "slides"), exist_ok=True)
 B = lambda i: "/_blob/" + i
 IMG = {
-    "A": dict(cover="25cd31fa65b510611d780a27dfe3ff67", event="88f69c192aeee629eb08454f8a26cc04", post="3a75bf15254eff0153c6472a96297309",
-              profile="1eb95ca925034503734a823b52cb17e4", tip="4fe75380796001047809027a5393d64e", weekend="0288e1ec37b40f713bd8a30b1dbe3517",
+    "A": dict(cover="25cd31fa65b510611d780a27dfe3ff67", event="4edc667f5edc170ccd1f9ac424987b3d", post="8cd4751c5bab76c4449958d50fa0eb30",
+              profile="1eb95ca925034503734a823b52cb17e4", tip="f87791272e1ee1951453a8aec3710b7f", weekend="8aa48319574415b9f910999a0c3518ca",
               logo=("9cd620ad3b2c3752abe92b0ea170e026", 1245 / 473)),
-    "B": dict(cover="bc88a3a83c17d7e4a0642509cf7bede8", event="0a02a853b230d057e7be968142b93bf2", post="0d2b16f39bf4fc3f7b0313086236861d",
-              profile="d8eca051a0fdb52588a8c7f16fd78b75", tip="32610d8a35fcc4e86e011c75f6546fa8", weekend="1312e8d5977ae2b7cb647b5e11558202",
+    "B": dict(cover="bc88a3a83c17d7e4a0642509cf7bede8", event="99346fd6a171c076fe20363fd58d356b", post="49cffdb63c51c8186d55076faa01942f",
+              profile="d8eca051a0fdb52588a8c7f16fd78b75", tip="c5f9da5497c04fcafe5f2b3e139e1053", weekend="c1221432f4b8d9be0a6b3dadb35998b3",
               logo=("995bcee6103cda13f9ba0617321f6eeb", 1063 / 663)),
-    "C": dict(cover="86f403f7805ddf63e1039e5038d8431f", event="fc8e8d6624c9c31948d3d63c8799b655", post="bb897d4df3e3ca7c227e2c274b0c8c07",
-              profile="e74aa86c8b2a968e48dc2536721ec28b", tip="fdace3cee118d65b620350af43b8c190", weekend="4abaa96e1aeeac56190143503a6bd7bf",
+    "C": dict(cover="86f403f7805ddf63e1039e5038d8431f", event="f903671eab8f4aa8906922241fdb9938", post="8b06564fbee88a6d117f232b187b9780",
+              profile="e74aa86c8b2a968e48dc2536721ec28b", tip="e3f4d7c6d195b081e8512e8987017eba", weekend="692a4b9e2090522adce0564f4088e691",
               logo=("cc4f0c1ca9c0bede0a0db9b171a78624", 1221 / 469)),
 }
 LOCK = {"A": ("a8efa7a7a25c68e3239839b74c353746", 784 / 256), "B": ("61ba85b36bf906054fa0de1f81a6a40c", 381.6 / 256),
@@ -47,8 +47,11 @@ slides = []
 NAME = {"A": "אותיות מלבנים", "B": "לבנה אחת", "C": "ה־A המוערמת"}
 
 
+NUM = {"A": 1, "B": 2, "C": 3}
+
+
 def one(sid, k, title, stage, cls="light"):
-    slides.append((sid, sec(sid, cls, f'<div class="head"><p class="eyebrow">{k} · {NAME[k]}</p><h2>{title}</h2></div>\n<div class="stage">{stage}</div>')))
+    slides.append((sid, sec(sid, cls, f'<div class="head"><p class="eyebrow">לוגו {NUM[k]} · {NAME[k]}</p><h2>{title}</h2></div>\n<div class="stage">{stage}</div>')))
 
 
 slides.append(("cover", sec("cover", "dark cover", """<p class="eyebrow gold">AFOL-IL · Adult Fans of LEGO Israel</p>
@@ -61,7 +64,7 @@ for k in "ABC":
     im, l = IMG[k], k.lower()
     i, r = im["logo"]
     w = LOGO_W[k]
-    one(f"{l}-logo", k, "הלוגו", f'<div class="tile"><img src="{B(i)}" alt="{DIR[k]["lock_alt"]}, ומתחתיו הסלוגן The Israeli Adult Fans of LEGO" style="width:{w}px;height:{w / r:.0f}px"></div>')
+    one(f"{l}-logo", k, f"לוגו מספר {NUM[k]}", f'<div class="tile"><img src="{B(i)}" alt="{DIR[k]["lock_alt"]}, ומתחתיו הסלוגן The Israeli Adult Fans of LEGO" style="width:{w}px;height:{w / r:.0f}px"></div>')
     one(f"{l}-profile", k, "תמונת פרופיל", f'<img class="round" src="{B(im["profile"])}" alt="תמונת פרופיל, כיוון {k}: הלוגו, הסלוגן ואייקונים של אינסטגרם, טיקטוק, יוטיוב ופייסבוק">')
     one(f"{l}-cover", k, "קאבר לקבוצת הפייסבוק", f'<img class="wide" src="{B(im["cover"])}" alt="קאבר לקבוצת הפייסבוק, כיוון {k}">')
     posts = "".join(f'<figure><img class="tall" src="{B(im[key])}" alt="פוסט {t}, כיוון {k}"><figcaption>{t}</figcaption></figure>'

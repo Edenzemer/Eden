@@ -237,24 +237,48 @@ def side_brick(c, n, s, extra=""):
     return f'<span aria-hidden="true" style="position: absolute; display: block; width: {n*s}px; height: {s*1.1:.0f}px; border-radius: {s*0.12:.0f}px; background: {face}; box-shadow: inset 0 -{s*0.16:.0f}px 0 {ring}66, 0 8px 0 rgba(0,0,0,.16); {extra}">{studs}</span>'
 
 
-def builder(legs="#1E63C6", body="#E3342F"):
-    """An original little builder figure: hard hat, big smile, holding a brick up high."""
-    return f"""<svg width="300" height="450" viewBox="0 0 200 300" aria-hidden="true">
-
-<rect x="146" y="32" width="46" height="24" rx="4" fill="#2BA84A"/><rect x="151" y="25" width="12" height="9" rx="2" fill="#2BA84A"/><rect x="174" y="25" width="12" height="9" rx="2" fill="#2BA84A"/>
-<g transform="rotate(28 141 116)"><rect x="131" y="62" width="20" height="58" rx="10" fill="{body}"/><circle cx="141" cy="60" r="13" fill="#FFD43B"/></g>
-<g transform="rotate(14 59 116)"><rect x="49" y="112" width="20" height="62" rx="10" fill="{body}"/><circle cx="59" cy="178" r="13" fill="#FFD43B"/></g>
-<path d="M60 108 L140 108 L150 198 L50 198 Z" fill="{body}"/>
-<rect x="84" y="118" width="32" height="10" rx="3" fill="#FFFFFF" opacity=".85"/>
-<rect x="88" y="98" width="24" height="12" fill="#FFD43B"/>
-<rect x="62" y="40" width="76" height="62" rx="20" fill="#FFD43B"/>
-<path d="M56 46 Q56 8 100 8 Q144 8 144 46 Z" fill="#FFB400"/><rect x="50" y="40" width="100" height="10" rx="5" fill="#F09A00"/><rect x="93" y="6" width="14" height="36" rx="4" fill="#F09A00"/>
-<circle cx="86" cy="68" r="5.5" fill="#1D1D1B"/><circle cx="114" cy="68" r="5.5" fill="#1D1D1B"/>
-<path d="M82 80 Q100 98 118 80" fill="none" stroke="#1D1D1B" stroke-width="5" stroke-linecap="round"/>
-<rect x="48" y="196" width="104" height="18" rx="3" fill="#1D1D1B" opacity=".75"/>
-<rect x="50" y="212" width="47" height="74" rx="4" fill="{legs}"/><rect x="103" y="212" width="47" height="74" rx="4" fill="{legs}"/>
-<rect x="46" y="282" width="54" height="16" rx="5" fill="#1D1D1B"/><rect x="100" y="282" width="54" height="16" rx="5" fill="#1D1D1B"/>
+def builder(legs="#2C64D6", body="#D9261C", w=300):
+    """Classic minifigure, front view, drawn to the real proportions: stud on the head, cylinder head,
+    trapezoid torso, arms down the sides with open C hands, hip piece and two legs."""
+    y_ = "#FFD43B"
+    return f"""<svg width="{w}" height="{round(w * 1.5)}" viewBox="150 392 620 950" aria-hidden="true">
+<path d="M332 670 Q288 664 266 706 L190 928 L266 952 L320 800 Z" fill="{body}"/><path d="M588 670 Q632 664 654 706 L730 928 L654 952 L600 800 Z" fill="{body}"/>
+<path d="M300 690 L232 900" stroke="#FFFFFF" stroke-opacity=".25" stroke-width="10" stroke-linecap="round"/><path d="M620 690 L688 900" stroke="#000" stroke-opacity=".12" stroke-width="10" stroke-linecap="round"/>
+<rect x="210" y="930" width="44" height="34" rx="8" fill="{y_}" transform="rotate(18 232 947)"/><rect x="666" y="930" width="44" height="34" rx="8" fill="{y_}" transform="rotate(-18 688 947)"/>
+<path d="M196 1012 A36 36 0 1 1 252 1016" fill="none" stroke="{y_}" stroke-width="24" stroke-linecap="round"/>
+<path d="M724 1012 A36 36 0 1 0 668 1016" fill="none" stroke="{y_}" stroke-width="24" stroke-linecap="round"/>
+<rect x="290" y="1012" width="164" height="328" rx="6" fill="{legs}"/><rect x="466" y="1012" width="164" height="328" rx="6" fill="{legs}"/>
+<rect x="436" y="1012" width="48" height="140" fill="{legs}"/>
+<rect x="290" y="1012" width="340" height="10" fill="#000" opacity=".14"/>
+<rect x="290" y="1148" width="164" height="8" fill="#000" opacity=".1"/><rect x="466" y="1148" width="164" height="8" fill="#000" opacity=".1"/>
+<rect x="290" y="1262" width="164" height="10" fill="#000" opacity=".16"/><rect x="466" y="1262" width="164" height="10" fill="#000" opacity=".16"/>
+<rect x="288" y="958" width="344" height="58" rx="6" fill="{legs}"/><rect x="288" y="1000" width="344" height="16" fill="#000" opacity=".12"/>
+<path d="M340 664 L580 664 Q590 664 592 674 L636 962 L284 962 L328 674 Q330 664 340 664 Z" fill="{body}"/>
+<path d="M340 664 L380 664 L340 962 L284 962 L328 674 Q330 664 340 664 Z" fill="#FFFFFF" opacity=".1"/>
+<rect x="388" y="634" width="144" height="36" rx="4" fill="#E9B500"/>
+<rect x="406" y="398" width="110" height="46" rx="10" fill="{y_}"/><rect x="406" y="430" width="110" height="10" fill="#000" opacity=".08"/>
+<rect x="344" y="432" width="234" height="214" rx="46" fill="{y_}"/>
+<rect x="360" y="446" width="40" height="186" rx="20" fill="#FFFFFF" opacity=".22"/><rect x="344" y="604" width="234" height="42" rx="21" fill="#000" opacity=".06"/>
+<circle cx="433" cy="530" r="15" fill="#1D1D1B"/><circle cx="497" cy="530" r="15" fill="#1D1D1B"/>
+<path d="M428 566 Q464 596 502 568" fill="none" stroke="#1D1D1B" stroke-width="10" stroke-linecap="round"/>
 </svg>"""
+
+
+def deco(items):
+    """Playful bits: 1x1 round pieces, sparkle stars and instruction-style step numbers."""
+    out = []
+    for kind, x, y, c, size in items:
+        if kind == "dot":
+            face, hi, ring = BR[c]
+            out.append(f'<span aria-hidden="true" style="position: absolute; left: {x}px; top: {y}px; width: {size}px; height: {size}px; border-radius: 50%; '
+                       f'background: radial-gradient(circle, {hi} 0 {size * .3:.0f}px, {ring} {size * .3:.0f}px {size * .3 + 3:.0f}px, {face} {size * .3 + 4:.0f}px); box-shadow: 0 {size * .12:.0f}px 0 rgba(0,0,0,.18)"></span>')
+        elif kind == "star":
+            out.append(f'<svg aria-hidden="true" width="{size}" height="{size}" viewBox="0 0 40 40" style="position: absolute; left: {x}px; top: {y}px">'
+                       f'<path d="M20 0 L24 16 L40 20 L24 24 L20 40 L16 24 L0 20 L16 16 Z" fill="{c}"/></svg>')
+        elif kind == "step":
+            out.append(f'<span aria-hidden="true" style="position: absolute; left: {x}px; top: {y}px; width: {size}px; height: {size}px; border-radius: 50%; background: #FFFFFF; '
+                       f'border: 5px solid #1D1D1B; box-sizing: border-box; display: flex; align-items: center; justify-content: center; font: 700 {size * .55:.0f}px/1 Fredoka, sans-serif; color: #1D1D1B; box-shadow: 0 6px 0 rgba(0,0,0,.18)">{c}</span>')
+    return "\n".join(out)
 
 
 def post_weekend(k, st):
@@ -281,7 +305,8 @@ def post_weekend(k, st):
 </div>
 <div style="position: absolute; left: 70px; top: 905px; transform: rotate(4deg); background: {tag_bg}; color: {tag_ink}; border-radius: 22px; padding: 22px 34px; font: 600 44px/1.25 Fredoka, Rubik, sans-serif; box-shadow: 0 10px 0 rgba(0,0,0,.16)">שתפו תמונה בתגובות!<br><span style="font-weight: 500; font-size: 34px">סט חדש, MOC או ערימת חלקים</span></div>
 {pile}
-<div style="position: absolute; right: 120px; top: 770px">{builder(legs)}</div>
+{deco([("star", 960, 700, "#FFFFFF" if k != "A" else "#FFC72C", 54), ("star", 600, 760, "#FFFFFF" if k != "A" else "#E3342F", 34), ("dot", 500, 1040, "G", 58), ("dot", 560, 1110, "R", 46), ("dot", 990, 1080, "Y" if k != "B" else "W", 50), ("star", 80, 820, "#FFFFFF" if k != "A" else "#1E63C6", 40)])}
+<div style="position: absolute; right: 120px; top: 770px">{builder()}</div>
 {side_brick("Y" if k != "B" else "B", 4, 90, "right: 105px; top: 1218px")}
 </div>"""
     return page(f"AFOL-IL – פוסט מה בונים הסופ״ש ({k})", W, H, body), (W, H)
@@ -298,6 +323,119 @@ def post_tip(k, st):
 <p style="margin: 30px 0 0; padding-top: 30px; border-top: 2px solid {line}; font: 400 42px/1.4 Rubik, sans-serif; color: {st['ink']}">בנייה שבה הזיזים פונים הצידה ולא למעלה. ככה מקבלים משטחים חלקים, זוויות ופרטים שאי אפשר להשיג בבנייה רגילה.</p>
 <p style="margin: 24px 0 0; font: 500 38px/1.4 Rubik, sans-serif; color: {soft}">החלקים שעושים את זה: ברקטים ולבנים עם זיזים בצד.</p>"""
     return post_frame(k, st, f"AFOL-IL – פוסט טיפ בנייה ({k})", inner)
+
+
+INK_ON = {"R": "#FFFFFF", "B": "#FFFFFF", "G": "#FFFFFF", "Y": "#1D1D1B", "W": "#1D1D1B"}
+
+
+def brick_box(c, w, h, inner, pos, stud=64):
+    """A side-view brick with studs on top that carries text."""
+    face, hi, ring = BR[c]
+    n = max(2, round(w / (stud * 1.9)))
+    studs = "".join(f'<span style="position: absolute; top: -{stud * 0.36:.0f}px; left: {w * (j + 0.5) / n - stud / 2:.0f}px; width: {stud}px; height: {stud * 0.4:.0f}px; border-radius: 8px 8px 0 0; background: {face}"></span>' for j in range(n))
+    return (f'<div style="position: absolute; {pos}; width: {w}px; height: {h}px; box-sizing: border-box; border-radius: 16px; background: {face}; '
+            f'box-shadow: inset 0 -18px 0 {ring}66, 0 10px 0 rgba(0,0,0,.18); color: {INK_ON[c]}; display: flex; flex-direction: column; justify-content: center; padding: 0 40px 12px">{studs}{inner}</div>')
+
+
+def two_line(label, value, big=48):
+    return (f'<div style="font: 600 30px/1.2 Fredoka, Rubik, sans-serif; opacity: .85">{label}</div>'
+            f'<div style="font: 700 {big}px/1.15 Fredoka, Rubik, sans-serif">{value}</div>')
+
+
+TOWER = {"A": "RYBG", "B": "RBGW", "C": "RYWG"}
+LEGS = {"A": "#1E63C6", "B": "#1E63C6", "C": "#2B2D33"}
+
+
+def head_logo(k, st, top=64):
+    lock_h = {"A": 120, "B": 190, "C": 136}[k]
+    lw, fs, mt = logo_dims(st["lock"], lock_h)
+    return (f'<div style="position: absolute; top: {top}px; left: 0; right: 0; display: flex; justify-content: center">{logo(k, st, lock_h)}</div>',
+            top + lock_h + round(fs * 1.25) + mt)
+
+
+def sticker(text, top, rot, size=96, sub=""):
+    subh = f'<div style="font: 600 38px/1.2 Fredoka, Rubik, sans-serif; color: #E3342F; margin-bottom: 4px">{sub}</div>' if sub else ""
+    return (f'<div style="position: absolute; left: 70px; right: 70px; top: {top}px; transform: rotate({rot}deg); background: #FFFFFF; border-radius: 48px; '
+            f'padding: 40px 60px 48px; box-shadow: 0 14px 0 rgba(0,0,0,.16)">{subh}<div style="font: 700 {size}px/1.02 Fredoka, Rubik, sans-serif; color: #1D1D1B">{text}</div></div>')
+
+
+def post(k, st):
+    W, H, s = 1080, 1350, 54
+    spots = [(-.05, -.02, 4, 2, -12), (.88, .03, 2, 3, 16)]
+    hl, y = head_logo(k, st)
+    c = TOWER[k]
+    rows = [("תאריך", "[יום ותאריך]"), ("שעה", "[שעה]"), ("מקום", "[כתובת]"), ("מביאים", "[MOC או סט לבנייה]")]
+    tower, top = [], y + 340
+    for i, (lab, val) in enumerate(rows):
+        w = [600, 640, 580, 660][i]
+        right = [70, 50, 90, 60][i]
+        tower.append(brick_box(c[i], w, 138, two_line(lab, val, 46), f"right: {right}px; top: {top + i * 166}px"))
+        tower.append(deco([("step", W - right - w - 40, top + i * 166 + 34, str(i + 1), 76)]))
+    body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
+{bricks(st, W, H, s, spots)}
+{hl}
+{sticker('מפגש הקהילה הבא', y + 50, -2, 104, 'נפגשים ובונים!')}
+{''.join(tower)}
+{deco([("star", 300, top - 60, "#FFFFFF" if k != "A" else "#FFC72C", 50), ("star", 230, top + 80, "#FFFFFF" if k != "A" else "#E3342F", 30), ("dot", 330, H - 120, "R", 54), ("dot", 400, H - 90, "B" if k != "C" else "W", 44)])}
+<div style="position: absolute; left: 56px; top: {H - 140 - 450}px">{builder()}</div>
+{side_brick("Y" if k != "B" else "B", 3, 100, f"left: 50px; top: {H - 150}px")}
+</div>"""
+    return page(f"AFOL-IL – פוסט הודעה ({k})", W, H, body), (W, H)
+
+
+def turn_arrow(color):
+    return (f'<svg width="190" height="150" viewBox="0 0 190 150" aria-hidden="true"><path d="M20 120 Q30 20 150 40" fill="none" stroke="{color}" stroke-width="12" stroke-linecap="round"/>'
+            f'<path d="M128 10 L172 44 L124 68 Z" fill="{color}"/></svg>')
+
+
+def post_tip(k, st):
+    W, H, s = 1080, 1350, 54
+    spots = [(-.05, -.02, 4, 2, -12), (.88, .03, 2, 3, 16)]
+    hl, y = head_logo(k, st)
+    card = f"""<div style="position: absolute; left: 70px; right: 70px; top: {y + 50}px; transform: rotate(2deg); background: #FFFFFF; border-radius: 48px; padding: 44px 60px 50px; box-shadow: 0 14px 0 rgba(0,0,0,.16)">
+<div style="font: 600 38px/1.2 Fredoka, Rubik, sans-serif; color: #E3342F">טיפ בנייה</div>
+<div dir="ltr" style="text-align: right; font: 700 150px/1 Fredoka, sans-serif; color: #1D1D1B">SNOT</div>
+<div dir="ltr" style="text-align: right; font: 600 40px/1.3 Fredoka, sans-serif; color: #55534E">Studs Not On Top</div>
+<p style="margin: 22px 0 0; font: 500 40px/1.4 Rubik, sans-serif; color: #1D1D1B">מסובבים לבנים על הצד, ומקבלים משטחים חלקים וזוויות שאי אפשר לבנות רגיל.</p>
+</div>"""
+    ink = "#FFFFFF" if k == "C" else "#1D1D1B"
+    demo_top = H - 400
+    demo = (side_brick("Y" if k != "B" else "B", 4, 90, f"right: 90px; top: {demo_top + 230}px")
+            + side_brick("R", 2, 90, f"right: 270px; top: {demo_top + 130}px")
+            + side_brick("B" if k != "C" else "W", 2, 90, f"right: 110px; top: {demo_top + 70}px; transform: rotate(90deg)")
+            + f'<div style="position: absolute; right: 300px; top: {demo_top - 110}px">{turn_arrow(ink)}</div>'
+            + f'<div style="position: absolute; right: 70px; top: {demo_top - 120}px; transform: rotate(6deg); background: #FFC72C; color: #1D1D1B; border-radius: 18px; padding: 12px 24px; font: 700 36px/1.2 Fredoka, Rubik, sans-serif; box-shadow: 0 8px 0 rgba(0,0,0,.16)">פשוט מסובבים!</div>')
+    body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
+{bricks(st, W, H, s, spots)}
+{hl}
+{card}
+{demo}
+{deco([("star", 420, demo_top - 40, "#FFFFFF" if k != "A" else "#FFC72C", 46), ("dot", 360, H - 110, "Y" if k != "B" else "W", 52), ("star", 990, demo_top + 20, "#FFFFFF" if k != "A" else "#1E63C6", 32)])}
+<div style="position: absolute; left: 70px; top: {H - 140 - 450}px">{builder()}</div>
+{side_brick("G", 3, 100, f"left: 60px; top: {H - 150}px")}
+</div>"""
+    return page(f"AFOL-IL – פוסט טיפ בנייה ({k})", W, H, body), (W, H)
+
+
+def event(k, st):
+    W, H, s = 1920, 1005, 60
+    spots = [(-.03, .05, 4, 2, -14), (.42, -.06, 2, 4, 18), (.04, .8, 2, 2, -8), (.46, .86, 3, 2, 10)]
+    c = TOWER[k]
+    lock_h = {"A": 200, "B": 330, "C": 220}[k]
+    x0 = 860
+    tower = (brick_box(c[0], 900, 210, two_line("אירוע קהילה", "[שם האירוע]", 92), f"left: {x0}px; top: 320px", 80)
+             + brick_box(c[1], 700, 128, two_line("מתי", "[תאריך] · [שעה]", 50), f"left: {x0 + 140}px; top: 560px")
+             + brick_box(c[2], 780, 128, two_line("איפה", "[מקום]", 50), f"left: {x0 + 60}px; top: 718px")
+             + side_brick(c[3], 9, 104, f"left: {x0 - 20}px; top: 876px"))
+    body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
+{bricks(st, W, H, s, spots)}
+<div style="position: absolute; left: 60px; width: 720px; top: 0; bottom: 0; display: flex; align-items: center; justify-content: center">{logo(k, st, lock_h)}</div>
+{tower}
+{deco([("step", x0 - 60, 560 + 26, "1", 76), ("step", x0 - 60, 718 + 26, "2", 76), ("star", x0 + 820, 230, "#FFFFFF" if k != "A" else "#FFC72C", 56), ("star", 700, 160, "#FFFFFF" if k != "A" else "#E3342F", 36), ("dot", 120, 860, "Y" if k != "B" else "R", 56), ("dot", 640, 880, "G", 48)])}
+<div style="position: absolute; left: {x0 + 60}px; top: {320 - 300}px">{builder(w=200)}</div>
+<div style="position: absolute; left: {x0 + 320}px; top: 110px; transform: rotate(-4deg); background: #FFFFFF; color: #1D1D1B; border-radius: 30px; padding: 20px 34px; font: 700 50px/1.1 Fredoka, Rubik, sans-serif; box-shadow: 0 10px 0 rgba(0,0,0,.16)">בואו לבנות איתנו!</div>
+</div>"""
+    return page(f"AFOL-IL – קאבר לאירוע ({k})", W, H, body), (W, H)
 
 
 boards = {}
