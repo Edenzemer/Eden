@@ -68,7 +68,7 @@ for k in "ABC":
     one(f"{l}-profile", k, "תמונת פרופיל", f'<img class="round" src="{B(im["profile"])}" alt="תמונת פרופיל, כיוון {k}: הלוגו, הסלוגן ואייקונים של אינסטגרם, טיקטוק, יוטיוב ופייסבוק">')
     one(f"{l}-cover", k, "קאבר לקבוצת הפייסבוק", f'<img class="wide" src="{B(im["cover"])}" alt="קאבר לקבוצת הפייסבוק, כיוון {k}">')
     posts = "".join(f'<figure><img class="tall" src="{B(im[key])}" alt="פוסט {t}, כיוון {k}"><figcaption>{t}</figcaption></figure>'
-                    for key, t in [("weekend", "מה בונים הסופ״ש?"), ("tip", "טיפ בנייה"), ("post", "מפגש הקהילה הבא")])
+                    for key, t in [("weekend", "מה בונים הסופ״ש?"), ("tip", "טיפ בנייה")])
     one(f"{l}-posts", k, "פוסטים קבועים", f'<div class="posts">{posts}</div>')
     one(f"{l}-event", k, "קאבר לאירוע", f'<img class="wide" src="{B(im["event"])}" alt="קאבר לאירוע, כיוון {k}">')
 
@@ -98,9 +98,9 @@ h2 { font-size:56px; line-height:1.1; font-weight:700; margin:0; }
 .tile { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
 .round { height:800px; width:800px; border-radius:24px; object-fit:cover; }
 .wide { height:800px; aspect-ratio:1640/856; object-fit:cover; border-radius:12px; }
-.posts { display:flex; gap:56px; }
+.posts { display:flex; gap:96px; }
 .posts figure { margin:0; }
-.tall { height:700px; aspect-ratio:1080/1350; object-fit:cover; border-radius:12px; display:block; }
+.tall { height:760px; aspect-ratio:1080/1350; object-fit:cover; border-radius:12px; display:block; }
 figcaption { font-size:30px; font-weight:600; margin-top:16px; }
 """
 open(os.path.join(R, "deck.css"), "w").write(css)
