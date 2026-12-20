@@ -56,6 +56,27 @@ def img(key, h, extra=""):
     return f'<img src="{url}" alt="AFOL-IL" style="display: block; height: {h}px; width: {h * ratio:.0f}px{extra}">'
 
 
+GAPB = {"a_lock": 49, "a_lock_dark": 49, "b_lock": 62, "c_lock": 69, "c_lock_dark": 69}  # empty space under the art inside each lockup file
+SLOGAN = "The Israeli Adult Fans of LEGO"
+
+
+def logo_dims(key, h):
+    lw = round(h * AS[key][1])
+    fs = round(lw / 13.2)
+    return lw, fs, 14 - round(GAPB[key] * h / 256)
+
+
+def logo(k, st, h, key=None):
+    """The logo with the slogan locked up under it, stretched to the logo's exact width."""
+    key = key or st["lock"]
+    ink = "#FFFFFF" if k == "C" else "#1D1D1B"
+    lw, fs, mt = logo_dims(key, h)
+    sh = round(fs * 1.25)
+    return (f'<div dir="ltr" style="display: flex; flex-direction: column; align-items: center">{img(key, h)}'
+            f'<svg width="{lw}" height="{sh}" viewBox="0 0 {lw} {sh}" role="img" aria-label="{SLOGAN}" style="display: block; margin-top: {mt}px">'
+            f'<text x="0" y="{round(fs * 0.95)}" textLength="{lw}" lengthAdjust="spacingAndGlyphs" direction="ltr" text-anchor="start" style="direction: ltr; font: 600 {fs}px Fredoka, Rubik, sans-serif" fill="{ink}">{SLOGAN}</text></svg></div>')
+
+
 ICONS = """<div style="display: flex; gap: {g}px; align-items: center">
 <span class="ico" role="img" aria-label="Facebook"><svg width="{i}" height="{i}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.3 20v-6.4h2.2l.35-2.6H13.3V9.4c0-.75.22-1.27 1.3-1.27h1.38V5.8a18 18 0 0 0-2-.1c-2 0-3.35 1.2-3.35 3.45V11H8.4v2.6h2.23V20z" fill="#fff"/></svg></span>
 <span class="ico" role="img" aria-label="Instagram"><svg width="{i}" height="{i}" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#E1306C" stroke="none"/></svg></span>
@@ -103,8 +124,7 @@ def cover(k, st):
     body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
 {bricks(st, W, H, s, spots)}
 <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px">
-<div style="{card}">{img(st['lock'], lock_h)}</div>
-<div dir="rtl" style="padding: 12px 34px; border-radius: 999px; background: {'#1D1D1B' if k != 'C' else '#FFC72C'}; color: {'#FFFFFF' if k != 'C' else '#1D1D1B'}; font: 600 38px/1.2 Fredoka, Rubik, sans-serif">קהילת מעריצי הלגו הבוגרים של ישראל</div>
+<div style="{card}">{logo(k, st, lock_h)}</div>
 </div>
 </div>"""
     return page(f"AFOL-IL – קאבר לקבוצת פייסבוק ({k})", W, H, body), (W, H)
@@ -126,23 +146,14 @@ def socials(i=44, box=76, gap=22):
 def profile(k, st):
     W = H = 1080
     s = 54
-    spots = [(-.04, .04, 4, 2, -14), (.86, -.04, 2, 4, 18), (.88, .72, 4, 2, -24), (.03, .86, 3, 2, 12)]
-    lock_h = {"A": 180, "B": 330, "C": 200}[k]
-    url, ratio = AS[st['lock']]
-    lw = round(lock_h * ratio)
-    fs = round(lw / 13.2)
-    gapb = {"A": 49, "B": 62, "C": 69}[k]  # empty space under the art inside the lockup file
+    spots = [(-.04, .04, 4, 2, -14), (.86, -.04, 2, 4, 18), (.88, .76, 4, 2, -24), (.03, .86, 3, 2, 12)]
+    lock_h = {"A": 200, "B": 360, "C": 220}[k]
     bg = {"A": "#FFFFFF", "B": "#FFC72C", "C": "#123F8C"}[k]
-    ink = {"A": "#1D1D1B", "B": "#1D1D1B", "C": "#FFFFFF"}[k]
-    # slogan is stretched to exactly the logo's width and sits right under it; all inside the round crop
-    slogan = (f'<svg width="{lw}" height="{round(fs * 1.25)}" viewBox="0 0 {lw} {round(fs * 1.25)}" role="img" aria-label="The Israeli Adult Fans of LEGO" style="display: block">'
-              f'<text x="0" y="{round(fs * 0.95)}" textLength="{lw}" lengthAdjust="spacingAndGlyphs" style="font: 600 {fs}px Fredoka, Rubik, sans-serif" fill="{ink}">The Israeli Adult Fans of LEGO</text></svg>')
     body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}">
 {bricks(st, W, H, s, spots)}
-<div style="position: absolute; left: 120px; top: 120px; width: 840px; height: 840px; border-radius: 50%; background: {bg}; box-shadow: 0 16px 0 rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; justify-content: center">
-{img(st['lock'], lock_h)}
-<div style="margin-top: {14 - round(gapb * lock_h / 256)}px">{slogan}</div>
-<div style="margin-top: 30px">{socials(i=40, box=70, gap=18)}</div>
+<div style="position: absolute; left: 110px; top: 110px; width: 860px; height: 860px; border-radius: 64px; background: {bg}; box-shadow: 0 16px 0 rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; justify-content: center">
+{logo(k, st, lock_h)}
+<div style="margin-top: 40px">{socials(i=44, box=78, gap=20)}</div>
 </div>
 </div>"""
     return page(f"AFOL-IL – תמונת פרופיל ({k})", W, H, body, lang="en"), (W, H)
@@ -158,7 +169,7 @@ def post(k, st):
     body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
 {bricks(st, W, H, s, spots)}
 <div style="position: absolute; inset: 0; box-sizing: border-box; padding: 130px 90px 80px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 40px">
-{img(st['lock'], lock_h)}
+{logo(k, st, lock_h)}
 <div style="align-self: stretch; border-radius: 44px; padding: 64px 64px 44px; background: {st['card']}; box-shadow: 0 14px 0 rgba(0,0,0,.14)">
 <h1 style="margin: 0 0 36px; font: 700 92px/1.05 Fredoka, Rubik, sans-serif; color: {st['ink']}">מפגש הקהילה הבא</h1>
 {row('תאריך', '[יום ותאריך]')}
@@ -166,7 +177,6 @@ def post(k, st):
 {row('מקום', '[כתובת]')}
 {row('מביאים', '[MOC או סט לבנייה]')}
 </div>
-<div style="font: 600 32px/1.2 Fredoka, sans-serif; color: {st['ink'] if k != 'A' else '#55534E'}" dir="ltr">Adult Fans of LEGO · Israel</div>
 </div>
 </div>"""
     return page(f"AFOL-IL – פוסט הודעה ({k})", W, H, body), (W, H)
@@ -185,7 +195,7 @@ def event(k, st):
 <h1 style="margin: 12px 0 22px; font: 700 96px/1.02 Fredoka, Rubik, sans-serif; color: {st['ink']}">[שם האירוע]</h1>
 <div style="font: 500 40px/1.35 Rubik, sans-serif; color: {st['soft'] if k != 'B' else '#3A3420'}">[תאריך] · [מקום]</div>
 </div>
-<div style="{card_lock}">{img(st['lock'], lock_h)}</div>
+<div style="{card_lock}">{logo(k, st, lock_h)}</div>
 </div>
 </div>"""
     return page(f"AFOL-IL – קאבר לאירוע ({k})", W, H, body), (W, H)
@@ -207,11 +217,10 @@ def post_frame(k, st, title, inner):
     body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
 {bricks(st, W, H, s, spots)}
 <div style="position: absolute; inset: 0; box-sizing: border-box; padding: 130px 90px 80px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 40px">
-{img(st['lock'], lock_h)}
+{logo(k, st, lock_h)}
 <div style="align-self: stretch; border-radius: 44px; padding: 64px 64px 56px; background: {st['card']}; box-shadow: 0 14px 0 rgba(0,0,0,.14)">
 {inner}
 </div>
-<div style="font: 600 32px/1.2 Fredoka, sans-serif; color: {st['ink'] if k != 'A' else '#55534E'}" dir="ltr">Adult Fans of LEGO · Israel</div>
 </div>
 </div>"""
     return page(title, W, H, body), (W, H)
@@ -222,13 +231,60 @@ def lbl(k, st, text):
     return f'<div style="font: 600 36px/1.2 Fredoka, Rubik, sans-serif; color: {acc}">{text}</div>'
 
 
+def side_brick(c, n, s, extra=""):
+    face, hi, ring = BR[c]
+    studs = "".join(f'<span style="position: absolute; top: -{s*0.26:.0f}px; left: {s*(j+0.22):.0f}px; width: {s*0.56:.0f}px; height: {s*0.3:.0f}px; border-radius: {s*0.08:.0f}px {s*0.08:.0f}px 0 0; background: {face}"></span>' for j in range(n))
+    return f'<span aria-hidden="true" style="position: absolute; display: block; width: {n*s}px; height: {s*1.1:.0f}px; border-radius: {s*0.12:.0f}px; background: {face}; box-shadow: inset 0 -{s*0.16:.0f}px 0 {ring}66, 0 8px 0 rgba(0,0,0,.16); {extra}">{studs}</span>'
+
+
+def builder(legs="#1E63C6", body="#E3342F"):
+    """An original little builder figure: hard hat, big smile, holding a brick up high."""
+    return f"""<svg width="300" height="450" viewBox="0 0 200 300" aria-hidden="true">
+
+<rect x="146" y="32" width="46" height="24" rx="4" fill="#2BA84A"/><rect x="151" y="25" width="12" height="9" rx="2" fill="#2BA84A"/><rect x="174" y="25" width="12" height="9" rx="2" fill="#2BA84A"/>
+<g transform="rotate(28 141 116)"><rect x="131" y="62" width="20" height="58" rx="10" fill="{body}"/><circle cx="141" cy="60" r="13" fill="#FFD43B"/></g>
+<g transform="rotate(14 59 116)"><rect x="49" y="112" width="20" height="62" rx="10" fill="{body}"/><circle cx="59" cy="178" r="13" fill="#FFD43B"/></g>
+<path d="M60 108 L140 108 L150 198 L50 198 Z" fill="{body}"/>
+<rect x="84" y="118" width="32" height="10" rx="3" fill="#FFFFFF" opacity=".85"/>
+<rect x="88" y="98" width="24" height="12" fill="#FFD43B"/>
+<rect x="62" y="40" width="76" height="62" rx="20" fill="#FFD43B"/>
+<path d="M56 46 Q56 8 100 8 Q144 8 144 46 Z" fill="#FFB400"/><rect x="50" y="40" width="100" height="10" rx="5" fill="#F09A00"/><rect x="93" y="6" width="14" height="36" rx="4" fill="#F09A00"/>
+<circle cx="86" cy="68" r="5.5" fill="#1D1D1B"/><circle cx="114" cy="68" r="5.5" fill="#1D1D1B"/>
+<path d="M82 80 Q100 98 118 80" fill="none" stroke="#1D1D1B" stroke-width="5" stroke-linecap="round"/>
+<rect x="48" y="196" width="104" height="18" rx="3" fill="#1D1D1B" opacity=".75"/>
+<rect x="50" y="212" width="47" height="74" rx="4" fill="{legs}"/><rect x="103" y="212" width="47" height="74" rx="4" fill="{legs}"/>
+<rect x="46" y="282" width="54" height="16" rx="5" fill="#1D1D1B"/><rect x="100" y="282" width="54" height="16" rx="5" fill="#1D1D1B"/>
+</svg>"""
+
+
 def post_weekend(k, st):
-    cols = {"A": [("R", 2), ("Y", 3), ("B", 2), ("G", 4)], "B": [("R", 4), ("B", 2), ("G", 3), ("W", 2)], "C": [("Y", 3), ("R", 2), ("B", 4), ("G", 2)]}[k]
-    inner = f"""{lbl(k, st, 'שאלת סוף השבוע')}
-<h1 style="margin: 14px 0 28px; font: 700 112px/1.02 Fredoka, Rubik, sans-serif; color: {st['ink']}">מה בונים הסופ״ש?</h1>
-<p style="margin: 0; font: 400 42px/1.4 Rubik, sans-serif; color: {st['ink']}">שתפו בתגובות תמונה של מה שעל השולחן: סט חדש, MOC שאתם מתכננים, או ערימת חלקים שמחכה לרעיון.</p>
-{side_bricks(cols)}"""
-    return post_frame(k, st, f"AFOL-IL – פוסט מה בונים הסופ״ש ({k})", inner)
+    W, H, s = 1080, 1350, 54
+    spots = [(-.05, -.02, 4, 2, -12), (.88, .03, 2, 3, 16)]
+    lock_h = {"A": 120, "B": 190, "C": 136}[k]
+    legs = {"A": "#1E63C6", "B": "#1E63C6", "C": "#2B2D33"}[k]
+    tag_bg, tag_ink = {"A": ("#FFC72C", "#1D1D1B"), "B": ("#1D1D1B", "#FFFFFF"), "C": ("#FFC72C", "#1D1D1B")}[k]
+    pile = "".join([
+        side_brick("R", 3, 70, "left: 70px; top: 1150px; transform: rotate(-4deg)"),
+        side_brick("B", 2, 70, "left: 140px; top: 1072px; transform: rotate(6deg)"),
+        side_brick("Y", 2, 70, "left: 300px; top: 1160px; transform: rotate(10deg)"),
+        side_brick("G", 1, 70, "left: 250px; top: 1060px; transform: rotate(-16deg)"),
+        side_brick("W" if k != "A" else "B", 1, 70, "left: 420px; top: 1210px; transform: rotate(22deg)"),
+    ])
+    body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
+{bricks(st, W, H, s, spots)}
+<div style="position: absolute; top: 70px; left: 0; right: 0; display: flex; justify-content: center">{logo(k, st, lock_h)}</div>
+<div style="position: absolute; left: 70px; right: 70px; top: {150 + lock_h + round(logo_dims(st["lock"], lock_h)[1] * 1.25) + logo_dims(st["lock"], lock_h)[2]}px; transform: rotate(-2.5deg); background: #FFFFFF; border-radius: 60px; padding: 56px 70px 64px; box-shadow: 0 16px 0 rgba(0,0,0,.16)">
+<div style="font: 600 40px/1.2 Fredoka, Rubik, sans-serif; color: #E3342F">שאלת סוף השבוע</div>
+<div style="margin-top: 8px; font: 700 150px/1 Fredoka, Rubik, sans-serif; color: #1D1D1B">מה בונים</div>
+<div style="font: 700 150px/1.05 Fredoka, Rubik, sans-serif; color: #E3342F">הסופ״ש?</div>
+<span aria-hidden="true" style="position: absolute; bottom: -38px; right: 210px; width: 80px; height: 80px; background: #FFFFFF; transform: rotate(45deg) skew(8deg, 8deg); border-radius: 10px"></span>
+</div>
+<div style="position: absolute; left: 70px; top: 905px; transform: rotate(4deg); background: {tag_bg}; color: {tag_ink}; border-radius: 22px; padding: 22px 34px; font: 600 44px/1.25 Fredoka, Rubik, sans-serif; box-shadow: 0 10px 0 rgba(0,0,0,.16)">שתפו תמונה בתגובות!<br><span style="font-weight: 500; font-size: 34px">סט חדש, MOC או ערימת חלקים</span></div>
+{pile}
+<div style="position: absolute; right: 120px; top: 770px">{builder(legs)}</div>
+{side_brick("Y" if k != "B" else "B", 4, 90, "right: 105px; top: 1218px")}
+</div>"""
+    return page(f"AFOL-IL – פוסט מה בונים הסופ״ש ({k})", W, H, body), (W, H)
 
 
 def post_tip(k, st):

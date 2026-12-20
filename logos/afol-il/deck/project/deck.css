@@ -12,7 +12,7 @@ h2 { font-size:56px; line-height:1.1; font-weight:700; margin:0; }
 .head { margin-bottom:28px; }
 .stage { flex:1; display:flex; align-items:center; justify-content:center; min-height:0; }
 .tile { width:100%; height:100%; background:#FFFFFF; border-radius:28px; display:flex; align-items:center; justify-content:center; }
-.round { height:800px; width:800px; border-radius:50%; object-fit:cover; }
+.round { height:800px; width:800px; border-radius:24px; object-fit:cover; }
 .wide { height:800px; aspect-ratio:1640/856; object-fit:cover; border-radius:12px; }
 .posts { display:flex; gap:56px; }
 .posts figure { margin:0; }
