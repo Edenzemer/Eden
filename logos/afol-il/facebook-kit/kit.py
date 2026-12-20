@@ -106,7 +106,6 @@ def cover(k, st):
 <div style="{card}">{img(st['lock'], lock_h)}</div>
 <div dir="rtl" style="padding: 12px 34px; border-radius: 999px; background: {'#1D1D1B' if k != 'C' else '#FFC72C'}; color: {'#FFFFFF' if k != 'C' else '#1D1D1B'}; font: 600 38px/1.2 Fredoka, Rubik, sans-serif">קהילת מעריצי הלגו הבוגרים של ישראל</div>
 </div>
-<div style="position: absolute; left: 0; right: 0; bottom: 34px; display: flex; justify-content: center">{ICONS.format(g=22, i=40).replace('class="ico"', 'class="ico" style="width: 64px; height: 64px"')}</div>
 </div>"""
     return page(f"AFOL-IL – קאבר לקבוצת פייסבוק ({k})", W, H, body), (W, H)
 
@@ -168,10 +167,64 @@ def event(k, st):
     return page(f"AFOL-IL – קאבר לאירוע ({k})", W, H, body), (W, H)
 
 
+def side_bricks(colors, s=56):
+    out = []
+    for i, (c, n) in enumerate(colors):
+        face, hi, ring = BR[c]
+        studs = "".join(f'<span style="position: absolute; top: -{s*0.26:.0f}px; left: {s*(j+0.22):.0f}px; width: {s*0.56:.0f}px; height: {s*0.3:.0f}px; border-radius: {s*0.08:.0f}px {s*0.08:.0f}px 0 0; background: {face}"></span>' for j in range(n))
+        out.append(f'<span style="position: relative; display: block; width: {n*s}px; height: {s*1.1:.0f}px; border-radius: {s*0.12:.0f}px; background: {face}; box-shadow: inset 0 -{s*0.16:.0f}px 0 {ring}55">{studs}</span>')
+    return '<div aria-hidden="true" dir="ltr" style="display: flex; gap: 10px; align-items: flex-end; margin-top: 44px">' + "".join(out) + "</div>"
+
+
+def post_frame(k, st, title, inner):
+    W, H, s = 1080, 1350, 54
+    spots = [(-.05, -.02, 4, 2, -12), (.86, .02, 2, 3, 16), (.9, .9, 3, 2, -18), (-.04, .92, 3, 2, 14)]
+    lock_h = {"A": 150, "B": 240, "C": 170}[k]
+    body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
+{bricks(st, W, H, s, spots)}
+<div style="position: absolute; inset: 0; box-sizing: border-box; padding: 130px 90px 80px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 40px">
+{img(st['lock'], lock_h)}
+<div style="align-self: stretch; border-radius: 44px; padding: 64px 64px 56px; background: {st['card']}; box-shadow: 0 14px 0 rgba(0,0,0,.14)">
+{inner}
+</div>
+<div style="font: 600 32px/1.2 Fredoka, sans-serif; color: {st['ink'] if k != 'A' else '#55534E'}" dir="ltr">Adult Fans of LEGO · Israel</div>
+</div>
+</div>"""
+    return page(title, W, H, body), (W, H)
+
+
+def lbl(k, st, text):
+    acc = st["accent"] if k != "B" else "#C0221D"
+    return f'<div style="font: 600 36px/1.2 Fredoka, Rubik, sans-serif; color: {acc}">{text}</div>'
+
+
+def post_weekend(k, st):
+    cols = {"A": [("R", 2), ("Y", 3), ("B", 2), ("G", 4)], "B": [("R", 4), ("B", 2), ("G", 3), ("W", 2)], "C": [("Y", 3), ("R", 2), ("B", 4), ("G", 2)]}[k]
+    inner = f"""{lbl(k, st, 'שאלת סוף השבוע')}
+<h1 style="margin: 14px 0 28px; font: 700 112px/1.02 Fredoka, Rubik, sans-serif; color: {st['ink']}">מה בונים הסופ״ש?</h1>
+<p style="margin: 0; font: 400 42px/1.4 Rubik, sans-serif; color: {st['ink']}">שתפו בתגובות תמונה של מה שעל השולחן: סט חדש, MOC שאתם מתכננים, או ערימת חלקים שמחכה לרעיון.</p>
+{side_bricks(cols)}"""
+    return post_frame(k, st, f"AFOL-IL – פוסט מה בונים הסופ״ש ({k})", inner)
+
+
+def post_tip(k, st):
+    soft = st["soft"] if k != "B" else "#3A3420"
+    if k == "A":
+        soft = "#55534E"
+    line = "#EEEDE8" if k != "C" else "#24508F"
+    inner = f"""{lbl(k, st, 'טיפ בנייה')}
+<h1 dir="ltr" style="margin: 10px 0 0; text-align: right; font: 700 150px/1 Fredoka, sans-serif; color: {st['ink']}">SNOT</h1>
+<div dir="ltr" style="text-align: right; font: 600 40px/1.3 Fredoka, sans-serif; color: {soft}">Studs Not On Top</div>
+<p style="margin: 30px 0 0; padding-top: 30px; border-top: 2px solid {line}; font: 400 42px/1.4 Rubik, sans-serif; color: {st['ink']}">בנייה שבה הזיזים פונים הצידה ולא למעלה. ככה מקבלים משטחים חלקים, זוויות ופרטים שאי אפשר להשיג בבנייה רגילה.</p>
+<p style="margin: 24px 0 0; font: 500 38px/1.4 Rubik, sans-serif; color: {soft}">החלקים שעושים את זה: ברקטים ולבנים עם זיזים בצד.</p>"""
+    return post_frame(k, st, f"AFOL-IL – פוסט טיפ בנייה ({k})", inner)
+
+
 boards = {}
 for k, st in STYLE.items():
     for kind, fn, label in (("Cover", cover, "קאבר לקבוצה 1640×856"), ("Profile", profile, "תמונת פרופיל 1080×1080"),
-                            ("Post", post, "פוסט הודעה 1080×1350"), ("Event", event, "קאבר לאירוע 1920×1005")):
+                            ("Post", post, "פוסט הודעה 1080×1350"), ("Event", event, "קאבר לאירוע 1920×1005"),
+                            ("Weekend", post_weekend, "פוסט מה בונים הסופ״ש 1080×1350"), ("Tip", post_tip, "פוסט טיפ בנייה 1080×1350")):
         html, (w, h) = fn(k, st)
         name = f"{k}-{kind}.dc.html"
         open(os.path.join(P, name), "w").write(html)

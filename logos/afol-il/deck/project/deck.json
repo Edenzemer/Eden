@@ -1,0 +1,33 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-20T09:39:52Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "AFOL-IL – זהות ויזואלית",
+ "order": [
+  "cover",
+  "profile",
+  "fbcover",
+  "weekend",
+  "tip",
+  "meetup",
+  "event",
+  "next"
+ ],
+ "cover": "cover",
+ "faces": {
+  "rubik": {
+   "family": "Rubik",
+   "href": "https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap"
+  }
+ },
+ "designSystems": []
+}
