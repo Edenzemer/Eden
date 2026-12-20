@@ -120,7 +120,7 @@ def cover(k, st):
     spots = [(-.03, .06, 4, 2, -14), (.9, -.06, 2, 4, 18), (.93, .62, 4, 2, -22), (.02, .8, 3, 2, 12),
              (.17, .42, 2, 2, -8), (.79, .3, 2, 2, 10), (.33, -.05, 2, 1, 6)]
     lock_h = {"A": 250, "B": 400, "C": 280}[k]
-    card = "" if k != "A" else "background: #FFFFFF; border-radius: 48px; padding: 48px 64px; box-shadow: 0 14px 0 rgba(0,0,0,.12);"
+    card = ""
     body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
 {bricks(st, W, H, s, spots)}
 <div style="position: absolute; left: 0; right: 0; top: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px">
@@ -151,7 +151,7 @@ def profile(k, st):
     bg = {"A": "#FFFFFF", "B": "#FFC72C", "C": "#123F8C"}[k]
     body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}">
 {bricks(st, W, H, s, spots)}
-<div style="position: absolute; left: 110px; top: 110px; width: 860px; height: 860px; border-radius: 64px; background: {bg}; box-shadow: 0 16px 0 rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; justify-content: center">
+<div style="position: absolute; left: 110px; top: 110px; width: 860px; height: 860px; display: flex; flex-direction: column; align-items: center; justify-content: center">
 {logo(k, st, lock_h)}
 <div style="margin-top: 40px">{socials(i=44, box=78, gap=20)}</div>
 </div>
@@ -186,7 +186,7 @@ def event(k, st):
     W, H, s = 1920, 1005, 60
     spots = [(-.03, .05, 4, 2, -14), (.9, -.06, 2, 4, 18), (.92, .7, 4, 2, -20), (.36, .86, 3, 2, 10), (.04, .78, 2, 2, -8)]
     lock_h = {"A": 220, "B": 380, "C": 240}[k]
-    card_lock = "background: #FFFFFF; border-radius: 44px; padding: 44px 56px; box-shadow: 0 14px 0 rgba(0,0,0,.12);" if k == "A" else ""
+    card_lock = ""
     body = f"""<div dir="rtl" style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}; font-family: Fredoka, Rubik, sans-serif">
 {bricks(st, W, H, s, spots)}
 <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 90px; padding: 0 140px">

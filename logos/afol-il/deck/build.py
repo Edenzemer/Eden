@@ -4,14 +4,14 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "project")
 os.makedirs(os.path.join(R, "slides"), exist_ok=True)
 B = lambda i: "/_blob/" + i
 IMG = {
-    "A": dict(cover="bfda680c5090b72f0bd599e6e30f01a8", event="751c4b75d103d0c1a7a6f6a043a7470e", post="3a75bf15254eff0153c6472a96297309",
-              profile="54a9b59acb5d0f4fededc79a57984522", tip="4fe75380796001047809027a5393d64e", weekend="0288e1ec37b40f713bd8a30b1dbe3517",
+    "A": dict(cover="25cd31fa65b510611d780a27dfe3ff67", event="88f69c192aeee629eb08454f8a26cc04", post="3a75bf15254eff0153c6472a96297309",
+              profile="1eb95ca925034503734a823b52cb17e4", tip="4fe75380796001047809027a5393d64e", weekend="0288e1ec37b40f713bd8a30b1dbe3517",
               logo=("9cd620ad3b2c3752abe92b0ea170e026", 1245 / 473)),
     "B": dict(cover="bc88a3a83c17d7e4a0642509cf7bede8", event="0a02a853b230d057e7be968142b93bf2", post="0d2b16f39bf4fc3f7b0313086236861d",
-              profile="746ead03f5b28449c47c3ea4392447ea", tip="32610d8a35fcc4e86e011c75f6546fa8", weekend="1312e8d5977ae2b7cb647b5e11558202",
+              profile="d8eca051a0fdb52588a8c7f16fd78b75", tip="32610d8a35fcc4e86e011c75f6546fa8", weekend="1312e8d5977ae2b7cb647b5e11558202",
               logo=("995bcee6103cda13f9ba0617321f6eeb", 1063 / 663)),
     "C": dict(cover="86f403f7805ddf63e1039e5038d8431f", event="fc8e8d6624c9c31948d3d63c8799b655", post="bb897d4df3e3ca7c227e2c274b0c8c07",
-              profile="e762dac43790a4722f9ff5fbcdc893c2", tip="fdace3cee118d65b620350af43b8c190", weekend="4abaa96e1aeeac56190143503a6bd7bf",
+              profile="e74aa86c8b2a968e48dc2536721ec28b", tip="fdace3cee118d65b620350af43b8c190", weekend="4abaa96e1aeeac56190143503a6bd7bf",
               logo=("cc4f0c1ca9c0bede0a0db9b171a78624", 1221 / 469)),
 }
 LOCK = {"A": ("a8efa7a7a25c68e3239839b74c353746", 784 / 256), "B": ("61ba85b36bf906054fa0de1f81a6a40c", 381.6 / 256),
@@ -56,7 +56,7 @@ slides.append(("cover", sec("cover", "dark cover", """<p class="eyebrow gold">AF
 <p class="lede">שלושה כיווני עיצוב. לכל כיוון: לוגו, תמונת פרופיל, קאבר לפייסבוק, פוסטים קבועים וקאבר לאירוע.</p>
 <div class="bar" aria-hidden="true"><i style="background:#E3342F"></i><i style="background:#FFC72C"></i><i style="background:#1E63C6"></i><i style="background:#2BA84A"></i></div>""")))
 
-LOGO_W = {"A": 1400, "B": 960, "C": 1400}
+LOGO_W = {"A": 960, "B": 640, "C": 960}
 for k in "ABC":
     im, l = IMG[k], k.lower()
     i, r = im["logo"]
@@ -92,7 +92,7 @@ h2 { font-size:56px; line-height:1.1; font-weight:700; margin:0; }
 .bar i { display:block; width:120px; height:24px; border-radius:12px; }
 .head { margin-bottom:28px; }
 .stage { flex:1; display:flex; align-items:center; justify-content:center; min-height:0; }
-.tile { width:100%; height:100%; background:#FFFFFF; border-radius:28px; display:flex; align-items:center; justify-content:center; }
+.tile { width:100%; height:100%; display:flex; align-items:center; justify-content:center; }
 .round { height:800px; width:800px; border-radius:24px; object-fit:cover; }
 .wide { height:800px; aspect-ratio:1640/856; object-fit:cover; border-radius:12px; }
 .posts { display:flex; gap:56px; }
