@@ -56,7 +56,7 @@ def one(sid, k, title, stage, cls="light"):
 
 slides.append(("cover", sec("cover", "dark cover", """<p class="eyebrow gold">AFOL-IL · Adult Fans of LEGO Israel</p>
 <h1>מעטפת גרפית<br>ל־AFOL-IL</h1>
-<p class="lede">שלושה כיווני עיצוב. לכל כיוון: לוגו, תמונת פרופיל, קאבר לפייסבוק, פוסטים קבועים וקאבר לאירוע.</p>
+<p class="lede">שלושה כיווני עיצוב. לכל כיוון: הלוגו, תמונת פרופיל וקאבר לקבוצת הפייסבוק.</p>
 <div class="bar" aria-hidden="true"><i style="background:#E3342F"></i><i style="background:#FFC72C"></i><i style="background:#1E63C6"></i><i style="background:#2BA84A"></i></div>""")))
 
 LOGO_W = {"A": 960, "B": 640, "C": 960}
@@ -67,10 +67,6 @@ for k in "ABC":
     one(f"{l}-logo", k, f"לוגו מספר {NUM[k]}", f'<div class="tile"><img src="{B(i)}" alt="{DIR[k]["lock_alt"]}, ומתחתיו הסלוגן The Israeli Adult Fans of LEGO" style="width:{w}px;height:{w / r:.0f}px"></div>')
     one(f"{l}-profile", k, "תמונת פרופיל", f'<img class="round" src="{B(im["profile"])}" alt="תמונת פרופיל, כיוון {k}: הלוגו, הסלוגן ואייקונים של אינסטגרם, טיקטוק, יוטיוב ופייסבוק">')
     one(f"{l}-cover", k, "קאבר לקבוצת הפייסבוק", f'<img class="wide" src="{B(im["cover"])}" alt="קאבר לקבוצת הפייסבוק, כיוון {k}">')
-    posts = "".join(f'<figure><img class="tall" src="{B(im[key])}" alt="פוסט {t}, כיוון {k}"><figcaption>{t}</figcaption></figure>'
-                    for key, t in [("weekend", "מה בונים הסופ״ש?"), ("tip", "טיפ בנייה")])
-    one(f"{l}-posts", k, "פוסטים קבועים", f'<div class="posts">{posts}</div>')
-    one(f"{l}-event", k, "קאבר לאירוע", f'<img class="wide" src="{B(im["event"])}" alt="קאבר לאירוע, כיוון {k}">')
 
 for sid, html in slides:
     open(os.path.join(R, "slides", sid + ".html"), "w").write(html)

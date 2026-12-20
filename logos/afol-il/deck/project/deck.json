@@ -17,18 +17,12 @@
   "a-logo",
   "a-profile",
   "a-cover",
-  "a-posts",
-  "a-event",
   "b-logo",
   "b-profile",
   "b-cover",
-  "b-posts",
-  "b-event",
   "c-logo",
   "c-profile",
-  "c-cover",
-  "c-posts",
-  "c-event"
+  "c-cover"
  ],
  "cover": "cover",
  "faces": {
