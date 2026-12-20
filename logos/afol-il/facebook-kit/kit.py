@@ -110,15 +110,33 @@ def cover(k, st):
     return page(f"AFOL-IL – קאבר לקבוצת פייסבוק ({k})", W, H, body), (W, H)
 
 
+SOC = {
+ "Instagram": '<svg width="{i}" height="{i}" viewBox="0 0 24 24" fill="none" stroke="#E1306C" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="#E1306C" stroke="none"/></svg>',
+ "TikTok": '<svg width="{i}" height="{i}" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.8a4.3 4.3 0 0 1-1-2.8h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.8 5.8 0 1 0 5 5.7V9.2a7.3 7.3 0 0 0 4.3 1.4V7.5a4.3 4.3 0 0 1-3.4-1.7z" fill="#111111"/></svg>',
+ "YouTube": '<svg width="{i}" height="{i}" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="5" width="21" height="14" rx="4" fill="#FF0000"/><path d="M10 9 L15.5 12 L10 15 Z" fill="#fff"/></svg>',
+ "Facebook": '<svg width="{i}" height="{i}" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path d="M13.3 20v-6.4h2.2l.35-2.6H13.3V9.4c0-.75.22-1.27 1.3-1.27h1.38V5.8a18 18 0 0 0-2-.1c-2 0-3.35 1.2-3.35 3.45V11H8.4v2.6h2.23V20z" fill="#fff"/></svg>',
+}
+
+
+def socials(i=44, box=76, gap=22):
+    cells = "".join(f'<span class="ico" role="img" aria-label="{n}" style="width: {box}px; height: {box}px">{svg.format(i=i)}</span>' for n, svg in SOC.items())
+    return f'<div style="display: flex; gap: {gap}px; align-items: center">{cells}</div>'
+
+
 def profile(k, st):
     W = H = 1080
     s = 54
     spots = [(-.04, .04, 4, 2, -14), (.86, -.04, 2, 4, 18), (.88, .72, 4, 2, -24), (.03, .86, 3, 2, 12)]
-    # symbol sits in a circle so it survives the round crop
+    lock_h = {"A": 190, "B": 270, "C": 210}[k]
+    bg = {"A": "#FFFFFF", "B": "#FFC72C", "C": "#123F8C"}[k]
+    ink = {"A": "#1D1D1B", "B": "#1D1D1B", "C": "#FFFFFF"}[k]
+    # everything sits inside a circle so it survives the round crop
     body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}">
 {bricks(st, W, H, s, spots)}
-<div style="position: absolute; left: 190px; top: 190px; width: 700px; height: 700px; border-radius: 50%; background: {st['sym_bg'] if k != 'A' else '#FFFFFF'}; box-shadow: 0 16px 0 rgba(0,0,0,.18); display: flex; align-items: center; justify-content: center">
-{img('b_lock', 380) if k == 'B' else img(st['sym'], 470)}
+<div style="position: absolute; left: 120px; top: 120px; width: 840px; height: 840px; border-radius: 50%; background: {bg}; box-shadow: 0 16px 0 rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px">
+{img(st['lock'], lock_h)}
+<p style="margin: 0; font: 600 40px/1.2 Fredoka, Rubik, sans-serif; color: {ink}; letter-spacing: .3px">The Israeli Adult Fans of LEGO</p>
+{socials()}
 </div>
 </div>"""
     return page(f"AFOL-IL – תמונת פרופיל ({k})", W, H, body, lang="en"), (W, H)

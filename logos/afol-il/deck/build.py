@@ -4,11 +4,11 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "project")
 os.makedirs(os.path.join(R, "slides"), exist_ok=True)
 B = lambda i: "/_blob/" + i
 IMG = {
-    "A": dict(cover="d0ce40c926f5afc87e2d9a8a9fc05f7d", profile="0861d9e696f35d5332764ee5f5a2bebe", weekend="ed853943364ec57fb70b6e5454dcce45",
+    "A": dict(cover="d0ce40c926f5afc87e2d9a8a9fc05f7d", profile="a14abaf00ab55b94bd0f8de87803e7ad", weekend="ed853943364ec57fb70b6e5454dcce45",
               tip="7e4e5abd449a89c7b86001f26077d0d9", post="19bc5deeb4c80c228dbe1a7e11d8c548", event="8df9d1717da7fcb74739db45b4ecfcb4"),
-    "B": dict(cover="93e47cc80a8b17bf7fd8a301d3a1819b", profile="bf1ca348bc3737bb723847e7904cb74a", weekend="2b324673d7134749a6d9664a1803ab26",
+    "B": dict(cover="93e47cc80a8b17bf7fd8a301d3a1819b", profile="161c3c9265b532e929e53220892cc719", weekend="2b324673d7134749a6d9664a1803ab26",
               tip="07b92d471852ac5b7e1c12eba34debc0", post="62d3ccfbecf1c66b3f9016340bf12428", event="b7fefa988e5cb6dcfae07b41cc914a24"),
-    "C": dict(cover="dd456d3656e0fffaab8b23fddbee3369", profile="8eec7c78419b94ea091f16caaca69a6c", weekend="f4b9ec96e8a675b95bca104a58d703ea",
+    "C": dict(cover="dd456d3656e0fffaab8b23fddbee3369", profile="932fabe0d632277e191983c7c80a8034", weekend="f4b9ec96e8a675b95bca104a58d703ea",
               tip="093475a451993421c267b28f6d9bb608", post="d2d125de7dd34af343bbd10ba4d35031", event="c3134873b33193dc0585346429e16e96"),
 }
 LOCK = {"A": ("a8efa7a7a25c68e3239839b74c353746", 784 / 256), "B": ("61ba85b36bf906054fa0de1f81a6a40c", 381.6 / 256),
@@ -52,7 +52,7 @@ def page(sid, title, sub, cell, cls="light"):
 
 page("cover", "AFOL-IL · זהות ויזואלית", "שלושה כיווני לוגו לקהילת מעריצי הלגו הבוגרים של ישראל",
      lambda k: f'<div class="tile">{lock(k, LH[k], DIR[k]["lock_alt"])}</div>')
-page("profile", "תמונת פרופיל", "1080×1080 · מוצגת כעיגול בפייסבוק, באינסטגרם וביוטיוב",
+page("profile", "תמונת פרופיל", "1080×1080 · השם המלא, הסלוגן ואייקונים של הרשתות, הכול בתוך העיגול",
      lambda k: f'<img class="round" src="{B(IMG[k]["profile"])}" alt="תמונת פרופיל, כיוון {k}">')
 page("fbcover", "קאבר לקבוצת הפייסבוק", "1640×856 · הלוגו באמצע, כי בטלפון פייסבוק חותך את הצדדים",
      lambda k: f'<img class="wide" src="{B(IMG[k]["cover"])}" alt="קאבר לקבוצה, כיוון {k}">')
