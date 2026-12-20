@@ -14,13 +14,21 @@
  "title": "AFOL-IL – זהות ויזואלית",
  "order": [
   "cover",
-  "profile",
-  "fbcover",
-  "weekend",
-  "tip",
-  "meetup",
-  "event",
-  "next"
+  "a-logo",
+  "a-profile",
+  "a-cover",
+  "a-posts",
+  "a-event",
+  "b-logo",
+  "b-profile",
+  "b-cover",
+  "b-posts",
+  "b-event",
+  "c-logo",
+  "c-profile",
+  "c-cover",
+  "c-posts",
+  "c-event"
  ],
  "cover": "cover",
  "faces": {

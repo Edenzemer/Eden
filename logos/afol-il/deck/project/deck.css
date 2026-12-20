@@ -1,15 +1,20 @@
-section { padding:112px 128px; box-sizing:border-box; font-family:'Rubik', Arial, sans-serif; color:#17181C; background:#F4F2EC; display:flex; flex-direction:column; }
+section { padding:64px 96px; box-sizing:border-box; font-family:'Rubik', Arial, sans-serif; color:#17181C; background:#F4F2EC; display:flex; flex-direction:column; }
 section.light { background:#F4F2EC; }
-section.paper { background:#E8E4DA; }
-h2 { font-size:60px; line-height:1.1; font-weight:700; margin:0; }
-.sub { font-size:28px; line-height:1.4; color:#5A574F; margin:16px 0 0; }
-.head { margin-bottom:auto; }
-.row { display:grid; grid-template-columns:repeat(3, 1fr); gap:48px; align-items:end; margin-bottom:auto; margin-top:48px; }
-.col { display:flex; flex-direction:column; align-items:center; }
-.cell { width:100%; display:flex; align-items:center; justify-content:center; }
-.lab { font-size:28px; color:#17181C; margin:24px 0 0; }
-.lab b { color:#B81F1A; }
-.tile { width:100%; height:420px; background:#FFFFFF; border-radius:20px; display:flex; align-items:center; justify-content:center; }
-.round { width:440px; height:440px; border-radius:50%; object-fit:cover; }
-.wide { width:100%; aspect-ratio:1640/856; object-fit:cover; border-radius:8px; }
-.tall { height:640px; aspect-ratio:1080/1350; object-fit:cover; border-radius:8px; }
+section.dark { background:#17181C; color:#F4F2EC; }
+h1 { font-size:150px; line-height:1.02; font-weight:700; margin:0; }
+h2 { font-size:56px; line-height:1.1; font-weight:700; margin:0; }
+.eyebrow { font-size:28px; font-weight:600; color:#B81F1A; margin:0 0 8px; }
+.gold { color:#FFC72C; }
+.cover { padding:128px; justify-content:center; }
+.lede { font-size:38px; line-height:1.45; color:#C9C5BB; margin:48px 0 0; width:1200px; }
+.bar { display:flex; gap:16px; margin-top:64px; }
+.bar i { display:block; width:120px; height:24px; border-radius:12px; }
+.head { margin-bottom:28px; }
+.stage { flex:1; display:flex; align-items:center; justify-content:center; min-height:0; }
+.tile { width:100%; height:100%; background:#FFFFFF; border-radius:28px; display:flex; align-items:center; justify-content:center; }
+.round { height:800px; width:800px; border-radius:50%; object-fit:cover; }
+.wide { height:800px; aspect-ratio:1640/856; object-fit:cover; border-radius:12px; }
+.posts { display:flex; gap:56px; }
+.posts figure { margin:0; }
+.tall { height:700px; aspect-ratio:1080/1350; object-fit:cover; border-radius:12px; display:block; }
+figcaption { font-size:30px; font-weight:600; margin-top:16px; }

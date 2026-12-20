@@ -127,16 +127,22 @@ def profile(k, st):
     W = H = 1080
     s = 54
     spots = [(-.04, .04, 4, 2, -14), (.86, -.04, 2, 4, 18), (.88, .72, 4, 2, -24), (.03, .86, 3, 2, 12)]
-    lock_h = {"A": 190, "B": 270, "C": 210}[k]
+    lock_h = {"A": 180, "B": 330, "C": 200}[k]
+    url, ratio = AS[st['lock']]
+    lw = round(lock_h * ratio)
+    fs = round(lw / 13.2)
+    gapb = {"A": 49, "B": 62, "C": 69}[k]  # empty space under the art inside the lockup file
     bg = {"A": "#FFFFFF", "B": "#FFC72C", "C": "#123F8C"}[k]
     ink = {"A": "#1D1D1B", "B": "#1D1D1B", "C": "#FFFFFF"}[k]
-    # everything sits inside a circle so it survives the round crop
+    # slogan is stretched to exactly the logo's width and sits right under it; all inside the round crop
+    slogan = (f'<svg width="{lw}" height="{round(fs * 1.25)}" viewBox="0 0 {lw} {round(fs * 1.25)}" role="img" aria-label="The Israeli Adult Fans of LEGO" style="display: block">'
+              f'<text x="0" y="{round(fs * 0.95)}" textLength="{lw}" lengthAdjust="spacingAndGlyphs" style="font: 600 {fs}px Fredoka, Rubik, sans-serif" fill="{ink}">The Israeli Adult Fans of LEGO</text></svg>')
     body = f"""<div style="position: relative; width: {W}px; height: {H}px; overflow: hidden; {plate(st, s)}">
 {bricks(st, W, H, s, spots)}
-<div style="position: absolute; left: 120px; top: 120px; width: 840px; height: 840px; border-radius: 50%; background: {bg}; box-shadow: 0 16px 0 rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px">
+<div style="position: absolute; left: 120px; top: 120px; width: 840px; height: 840px; border-radius: 50%; background: {bg}; box-shadow: 0 16px 0 rgba(0,0,0,.18); display: flex; flex-direction: column; align-items: center; justify-content: center">
 {img(st['lock'], lock_h)}
-<p style="margin: 0; font: 600 40px/1.2 Fredoka, Rubik, sans-serif; color: {ink}; letter-spacing: .3px">The Israeli Adult Fans of LEGO</p>
-{socials()}
+<div style="margin-top: {14 - round(gapb * lock_h / 256)}px">{slogan}</div>
+<div style="margin-top: 30px">{socials(i=40, box=70, gap=18)}</div>
 </div>
 </div>"""
     return page(f"AFOL-IL – תמונת פרופיל ({k})", W, H, body, lang="en"), (W, H)

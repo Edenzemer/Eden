@@ -4,11 +4,11 @@ R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "project")
 os.makedirs(os.path.join(R, "slides"), exist_ok=True)
 B = lambda i: "/_blob/" + i
 IMG = {
-    "A": dict(cover="d0ce40c926f5afc87e2d9a8a9fc05f7d", profile="a14abaf00ab55b94bd0f8de87803e7ad", weekend="ed853943364ec57fb70b6e5454dcce45",
+    "A": dict(cover="d0ce40c926f5afc87e2d9a8a9fc05f7d", profile="789fa26955dc6d0fe9f5e0543d311db6", weekend="ed853943364ec57fb70b6e5454dcce45",
               tip="7e4e5abd449a89c7b86001f26077d0d9", post="19bc5deeb4c80c228dbe1a7e11d8c548", event="8df9d1717da7fcb74739db45b4ecfcb4"),
-    "B": dict(cover="93e47cc80a8b17bf7fd8a301d3a1819b", profile="161c3c9265b532e929e53220892cc719", weekend="2b324673d7134749a6d9664a1803ab26",
+    "B": dict(cover="93e47cc80a8b17bf7fd8a301d3a1819b", profile="259efd7d01bdfbeac57f730eb5ac8272", weekend="2b324673d7134749a6d9664a1803ab26",
               tip="07b92d471852ac5b7e1c12eba34debc0", post="62d3ccfbecf1c66b3f9016340bf12428", event="b7fefa988e5cb6dcfae07b41cc914a24"),
-    "C": dict(cover="dd456d3656e0fffaab8b23fddbee3369", profile="932fabe0d632277e191983c7c80a8034", weekend="f4b9ec96e8a675b95bca104a58d703ea",
+    "C": dict(cover="dd456d3656e0fffaab8b23fddbee3369", profile="4893c8cb7a4e205ea51f5ec848f03197", weekend="f4b9ec96e8a675b95bca104a58d703ea",
               tip="093475a451993421c267b28f6d9bb608", post="d2d125de7dd34af343bbd10ba4d35031", event="c3134873b33193dc0585346429e16e96"),
 }
 LOCK = {"A": ("a8efa7a7a25c68e3239839b74c353746", 784 / 256), "B": ("61ba85b36bf906054fa0de1f81a6a40c", 381.6 / 256),
@@ -42,30 +42,29 @@ def sec(sid, cls, body, notes=""):
 
 slides = []
 NAME = {"A": "אותיות מלבנים", "B": "לבנה אחת", "C": "ה־A המוערמת"}
-LH = {"A": 120, "B": 190, "C": 130}
 
-def cols(cell):
-    return '<div class="row">' + "".join(f'<div class="col"><div class="cell">{cell(k)}</div><p class="lab"><b>{k}</b> · {NAME[k]}</p></div>' for k in "ABC") + "</div>"
 
-def page(sid, title, sub, cell, cls="light"):
-    slides.append((sid, sec(sid, cls, f'<div class="head"><h2>{title}</h2><p class="sub">{sub}</p></div>\n' + cols(cell))))
+def one(sid, k, title, stage, cls="light"):
+    slides.append((sid, sec(sid, cls, f'<div class="head"><p class="eyebrow">{k} · {NAME[k]}</p><h2>{title}</h2></div>\n<div class="stage">{stage}</div>')))
 
-page("cover", "AFOL-IL · זהות ויזואלית", "שלושה כיווני לוגו לקהילת מעריצי הלגו הבוגרים של ישראל",
-     lambda k: f'<div class="tile">{lock(k, LH[k], DIR[k]["lock_alt"])}</div>')
-page("profile", "תמונת פרופיל", "1080×1080 · השם המלא, הסלוגן ואייקונים של הרשתות, הכול בתוך העיגול",
-     lambda k: f'<img class="round" src="{B(IMG[k]["profile"])}" alt="תמונת פרופיל, כיוון {k}">')
-page("fbcover", "קאבר לקבוצת הפייסבוק", "1640×856 · הלוגו באמצע, כי בטלפון פייסבוק חותך את הצדדים",
-     lambda k: f'<img class="wide" src="{B(IMG[k]["cover"])}" alt="קאבר לקבוצה, כיוון {k}">')
-page("weekend", "פוסט קבוע: מה בונים הסופ״ש?", "1080×1350 · שאלה לקהילה בכל סוף שבוע",
-     lambda k: f'<img class="tall" src="{B(IMG[k]["weekend"])}" alt="פוסט מה בונים הסופ״ש, כיוון {k}">')
-page("tip", "פוסט קבוע: טיפ בנייה", "1080×1350 · טכניקה אחת בכל פעם",
-     lambda k: f'<img class="tall" src="{B(IMG[k]["tip"])}" alt="פוסט טיפ בנייה, כיוון {k}">')
-page("meetup", "פוסט: מפגש הקהילה הבא", "1080×1350 · תבנית עם תאריך, שעה, מקום ומה מביאים",
-     lambda k: f'<img class="tall" src="{B(IMG[k]["post"])}" alt="פוסט מפגש קהילה, כיוון {k}">')
-page("event", "קאבר לאירוע בפייסבוק", "1920×1005 · לאירועים שנפתחים בתוך הקבוצה",
-     lambda k: f'<img class="wide" src="{B(IMG[k]["event"])}" alt="קאבר לאירוע, כיוון {k}">')
-page("next", "בוחרים כיוון אחד", "ואז מכינים את הערכה המלאה: קבצי לוגו, אייקונים ועוד סדרות פוסטים",
-     lambda k: f'<div class="tile">{lock(k, LH[k], DIR[k]["lock_alt"])}</div>', "paper")
+
+slides.append(("cover", sec("cover", "dark cover", """<p class="eyebrow gold">AFOL-IL · Adult Fans of LEGO Israel</p>
+<h1>מעטפת גרפית<br>ל־AFOL-IL</h1>
+<p class="lede">שלושה כיווני עיצוב. לכל כיוון: לוגו, תמונת פרופיל, קאבר לפייסבוק, פוסטים קבועים וקאבר לאירוע.</p>
+<div class="bar" aria-hidden="true"><i style="background:#E3342F"></i><i style="background:#FFC72C"></i><i style="background:#1E63C6"></i><i style="background:#2BA84A"></i></div>""")))
+
+LOGO_W = {"A": 1400, "B": 1000, "C": 1400}
+for k in "ABC":
+    im, l = IMG[k], k.lower()
+    i, r = LOCK[k]
+    w = LOGO_W[k]
+    one(f"{l}-logo", k, "הלוגו", f'<div class="tile"><img src="{B(i)}" alt="{DIR[k]["lock_alt"]}" style="width:{w}px;height:{w / r:.0f}px"></div>')
+    one(f"{l}-profile", k, "תמונת פרופיל", f'<img class="round" src="{B(im["profile"])}" alt="תמונת פרופיל, כיוון {k}: הלוגו, הסלוגן ואייקונים של אינסטגרם, טיקטוק, יוטיוב ופייסבוק">')
+    one(f"{l}-cover", k, "קאבר לקבוצת הפייסבוק", f'<img class="wide" src="{B(im["cover"])}" alt="קאבר לקבוצת הפייסבוק, כיוון {k}">')
+    posts = "".join(f'<figure><img class="tall" src="{B(im[key])}" alt="פוסט {t}, כיוון {k}"><figcaption>{t}</figcaption></figure>'
+                    for key, t in [("weekend", "מה בונים הסופ״ש?"), ("tip", "טיפ בנייה"), ("post", "מפגש הקהילה הבא")])
+    one(f"{l}-posts", k, "פוסטים קבועים", f'<div class="posts">{posts}</div>')
+    one(f"{l}-event", k, "קאבר לאירוע", f'<img class="wide" src="{B(im["event"])}" alt="קאבר לאירוע, כיוון {k}">')
 
 for sid, html in slides:
     open(os.path.join(R, "slides", sid + ".html"), "w").write(html)
@@ -77,21 +76,26 @@ deck = {"v": 5, "createdOnFiles": {"v": 1, "at": "2026-12-20T09:39:52Z"}, "lists
         "designSystems": []}
 json.dump(deck, open(os.path.join(R, "deck.json"), "w"), ensure_ascii=False, indent=1)
 
-css = """section { padding:112px 128px; box-sizing:border-box; font-family:'Rubik', Arial, sans-serif; color:#17181C; background:#F4F2EC; display:flex; flex-direction:column; }
+css = """section { padding:64px 96px; box-sizing:border-box; font-family:'Rubik', Arial, sans-serif; color:#17181C; background:#F4F2EC; display:flex; flex-direction:column; }
 section.light { background:#F4F2EC; }
-section.paper { background:#E8E4DA; }
-h2 { font-size:60px; line-height:1.1; font-weight:700; margin:0; }
-.sub { font-size:28px; line-height:1.4; color:#5A574F; margin:16px 0 0; }
-.head { margin-bottom:auto; }
-.row { display:grid; grid-template-columns:repeat(3, 1fr); gap:48px; align-items:end; margin-bottom:auto; margin-top:48px; }
-.col { display:flex; flex-direction:column; align-items:center; }
-.cell { width:100%; display:flex; align-items:center; justify-content:center; }
-.lab { font-size:28px; color:#17181C; margin:24px 0 0; }
-.lab b { color:#B81F1A; }
-.tile { width:100%; height:420px; background:#FFFFFF; border-radius:20px; display:flex; align-items:center; justify-content:center; }
-.round { width:440px; height:440px; border-radius:50%; object-fit:cover; }
-.wide { width:100%; aspect-ratio:1640/856; object-fit:cover; border-radius:8px; }
-.tall { height:640px; aspect-ratio:1080/1350; object-fit:cover; border-radius:8px; }
+section.dark { background:#17181C; color:#F4F2EC; }
+h1 { font-size:150px; line-height:1.02; font-weight:700; margin:0; }
+h2 { font-size:56px; line-height:1.1; font-weight:700; margin:0; }
+.eyebrow { font-size:28px; font-weight:600; color:#B81F1A; margin:0 0 8px; }
+.gold { color:#FFC72C; }
+.cover { padding:128px; justify-content:center; }
+.lede { font-size:38px; line-height:1.45; color:#C9C5BB; margin:48px 0 0; width:1200px; }
+.bar { display:flex; gap:16px; margin-top:64px; }
+.bar i { display:block; width:120px; height:24px; border-radius:12px; }
+.head { margin-bottom:28px; }
+.stage { flex:1; display:flex; align-items:center; justify-content:center; min-height:0; }
+.tile { width:100%; height:100%; background:#FFFFFF; border-radius:28px; display:flex; align-items:center; justify-content:center; }
+.round { height:800px; width:800px; border-radius:50%; object-fit:cover; }
+.wide { height:800px; aspect-ratio:1640/856; object-fit:cover; border-radius:12px; }
+.posts { display:flex; gap:56px; }
+.posts figure { margin:0; }
+.tall { height:700px; aspect-ratio:1080/1350; object-fit:cover; border-radius:12px; display:block; }
+figcaption { font-size:30px; font-weight:600; margin-top:16px; }
 """
 open(os.path.join(R, "deck.css"), "w").write(css)
 print(len(slides), "slides")
