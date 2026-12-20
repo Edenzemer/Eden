@@ -143,7 +143,7 @@ def concept_c(color, dark=False):
     parts = stack_a(10, (256 - sym_h) / 2 + 4, su, srh, sgap, fills)
     c = 20
     wx = 10 + 10 * su + 34
-    wf = [INK] * 5 + [IL, IL] if color else [INK] * 7
+    wf = [R, Y, B, G, INK, IL, IL] if color else [INK] * 7
     if dark:
         wf = ["#FFFFFF"] * 5 + [Y, Y]
     parts += wordmark(TEXT, wx, (256 - 5 * c) / 2 + c * 0.14, c, wf)

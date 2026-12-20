@@ -24,9 +24,9 @@ STYLE = {
     "B": dict(name="לבנה אחת", ground="#FFC72C", stud=("#FFD95E", "#D9A400"), ink="#1D1D1B", soft="#3A3420",
               card="#FFFFFF", lock="b_lock", sym="b_sym", sym_bg="#FFC72C", accent="#E3342F",
               bricks="BGWBGWB"),
-    "C": dict(name="ה־A המוערמת", ground="#123F8C", stud=("#1C4FA6", "#0C2F6C"), ink="#FFFFFF", soft="#C9D8F2",
-              card="#0E3373", lock="c_lock_dark", sym="c_sym", sym_bg="#123F8C", accent="#FFC72C",
-              bricks="YRGYRGW"),
+    "C": dict(name="ה־A המוערמת", ground="#FAFAF7", stud=("#FFFFFF", "#E4E2DA"), ink="#1D1D1B", soft="#55534E",
+              card="#FFFFFF", lock="c_lock", sym="c_sym", sym_bg="#FFFFFF", accent="#E3342F",
+              bricks="RYBGRYB"),
 }
 
 
@@ -69,7 +69,7 @@ def logo_dims(key, h):
 def logo(k, st, h, key=None):
     """The logo with the slogan locked up under it, stretched to the logo's exact width."""
     key = key or st["lock"]
-    ink = "#FFFFFF" if k == "C" else "#1D1D1B"
+    ink = st["ink"]
     lw, fs, mt = logo_dims(key, h)
     sh = round(fs * 1.25)
     return (f'<div dir="ltr" style="display: flex; flex-direction: column; align-items: center">{img(key, h)}'
