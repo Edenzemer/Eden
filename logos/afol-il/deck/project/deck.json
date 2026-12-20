@@ -22,7 +22,8 @@
   "b-cover",
   "c-logo",
   "c-profile",
-  "c-cover"
+  "c-cover",
+  "summary"
  ],
  "cover": "cover",
  "faces": {

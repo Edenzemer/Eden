@@ -54,9 +54,19 @@ def one(sid, k, title, stage, cls="light"):
     slides.append((sid, sec(sid, cls, f'<div class="head"><p class="eyebrow">לוגו {NUM[k]} · {NAME[k]}</p><h2>{title}</h2></div>\n<div class="stage">{stage}</div>')))
 
 
-slides.append(("cover", sec("cover", "dark cover", """<p class="eyebrow gold">AFOL-IL · Adult Fans of LEGO Israel</p>
-<h1>מעטפת גרפית<br>ל־AFOL-IL</h1>
-<p class="lede">שלושה כיווני עיצוב. לכל כיוון: הלוגו, תמונת פרופיל וקאבר לקבוצת הפייסבוק.</p>
+COVER_H = {"A": 200, "B": 250, "C": 200}
+
+
+def logo_img(k, h):
+    i, r = IMG[k]["logo"]
+    return f'<img src="{B(i)}" alt="{DIR[k]["lock_alt"]}, ומתחתיו הסלוגן" style="width:{h * r:.0f}px;height:{h}px">'
+
+
+cells = "".join(f'<div class="cell"><div class="lg">{logo_img(k, COVER_H[k])}</div><p class="num">לוגו {NUM[k]} · {NAME[k]}</p></div>' for k in "ABC")
+slides.append(("cover", sec("cover", "light opener", f"""<div class="top"><p class="eyebrow">AFOL-IL · The Israeli Adult Fans of LEGO</p>
+<h1>הצגת לוגו</h1>
+<p class="sub">שלושה כיווני עיצוב לקהילת מעריצי הלגו הבוגרים של ישראל</p></div>
+<div class="row">{cells}</div>
 <div class="bar" aria-hidden="true"><i style="background:#E3342F"></i><i style="background:#FFC72C"></i><i style="background:#1E63C6"></i><i style="background:#2BA84A"></i></div>""")))
 
 LOGO_W = {"A": 960, "B": 640, "C": 960}
@@ -67,6 +77,16 @@ for k in "ABC":
     one(f"{l}-logo", k, f"לוגו מספר {NUM[k]}", f'<div class="tile"><img src="{B(i)}" alt="{DIR[k]["lock_alt"]}, ומתחתיו הסלוגן The Israeli Adult Fans of LEGO" style="width:{w}px;height:{w / r:.0f}px"></div>')
     one(f"{l}-profile", k, "תמונת פרופיל", f'<img class="round" src="{B(im["profile"])}" alt="תמונת פרופיל, כיוון {k}: הלוגו, הסלוגן ואייקונים של אינסטגרם, טיקטוק, יוטיוב ופייסבוק">')
     one(f"{l}-cover", k, "קאבר לקבוצת הפייסבוק", f'<img class="wide" src="{B(im["cover"])}" alt="קאבר לקבוצת הפייסבוק, כיוון {k}">')
+
+SUM_H = {"A": 178, "B": 228, "C": 178}
+cards = ""
+for k in "ABC":
+    dots = "".join(f'<i style="background:{c}" title="{n}"></i>' for c, n in DIR[k]["sw"])
+    cards += (f'<div class="card"><div class="lg">{logo_img(k, SUM_H[k])}</div>'
+              f'<p class="num">לוגו {NUM[k]}</p><h3>{NAME[k]}</h3>'
+              f'<p class="idea">{DIR[k]["idea"]}</p><p class="fit">{DIR[k]["fit"]}</p>'
+              f'<div class="dots">{dots}</div></div>')
+slides.append(("summary", sec("summary", "light", f'<div class="head"><p class="eyebrow">סיכום</p><h2>שלושת הכיוונים</h2></div>\n<div class="cards">{cards}</div>')))
 
 for sid, html in slides:
     open(os.path.join(R, "slides", sid + ".html"), "w").write(html)
@@ -88,6 +108,24 @@ h2 { font-size:56px; line-height:1.1; font-weight:700; margin:0; }
 .cover { padding:128px; justify-content:center; }
 .lede { font-size:38px; line-height:1.45; color:#C9C5BB; margin:48px 0 0; width:1200px; }
 .bar { display:flex; gap:16px; margin-top:64px; }
+.opener { padding:96px 128px 88px; justify-content:space-between; }
+.opener h1 { font-size:168px; }
+.opener .sub { font-size:40px; color:#5A5850; margin:24px 0 0; }
+.opener .bar { margin-top:0; }
+.row { display:flex; justify-content:space-between; align-items:stretch; gap:0; }
+.cell { flex:1; display:flex; flex-direction:column; align-items:center; gap:28px; }
+.cell + .cell { border-right:2px solid #DDD9CF; }
+.lg { height:280px; display:flex; align-items:center; justify-content:center; }
+.num { font-size:32px; font-weight:600; color:#B81F1A; margin:0; }
+.cards { flex:1; display:flex; gap:0; min-height:0; margin-top:24px; }
+.card + .card { border-right:2px solid #DDD9CF; }
+.card { flex:1; padding:16px 36px 8px; display:flex; flex-direction:column; }
+.card .lg { height:250px; margin-bottom:40px; }
+.card h3 { font-size:54px; font-weight:700; margin:6px 0 20px; }
+.idea { font-size:34px; line-height:1.4; margin:0 0 16px; }
+.fit { font-size:30px; line-height:1.4; color:#5A5850; margin:0; }
+.dots { display:flex; gap:14px; margin-top:36px; }
+.dots i { width:44px; height:44px; border-radius:50%; display:block; }
 .bar i { display:block; width:120px; height:24px; border-radius:12px; }
 .head { margin-bottom:28px; }
 .stage { flex:1; display:flex; align-items:center; justify-content:center; min-height:0; }
